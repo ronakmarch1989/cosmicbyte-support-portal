@@ -33,6 +33,61 @@ DEPLOYMENT sections at the top of the importing files.
 
 CHANGELOG
 ---------
+v1.18.1 (2026-11-14) -- Claude
+  * Z-bump: Sensa triggers renamed
+    by Cosmic Byte from "adaptive
+    triggers" to "DYNAMIC FORCE
+    TRIGGERS" (same feature). Entry
+    title, key features, spec line,
+    anti-fabrication guard, the HE
+    matrix line and the controllers
+    catalogue line updated; the old
+    term is kept as an alias so a
+    customer saying "adaptive
+    triggers" is understood. Product
+    URL slug unchanged.
+v1.18.0 (2026-11-14) -- Claude
+  * Y-bump: SENSA + QUANTUM entries
+    re-checked against the November
+    2026 manual revisions.
+    SENSA (material changes): new
+    8K (8000Hz) polling rate — wired
+    PC X-Input mode ONLY, needs
+    latest firmware + USB-C data
+    cable; spec line now "Up to
+    8000Hz (wired, PC X-Input) /
+    500Hz / 250Hz"; added an 8K
+    section, troubleshooting Q&As
+    and guard (no 8K over BT / PS5 /
+    Mac / mobile). X-Input toggle
+    hold time corrected 5s -> 3s
+    (LED green) everywhere in the
+    entry. Firmware-update procedure
+    rewritten to the new updater
+    flow (extract zip, SmartScreen
+    "Run anyway", Triangle-hold into
+    update mode, wait for "Upgrade",
+    click, indicator on, disconnect,
+    then 3D Stick & Trigger
+    Calibration REQUIRED). The old
+    manual's mislabelled-Bluetooth-
+    heading note removed (fixed in
+    the new manual). Battery 1600mAh
+    now also printed in the manual.
+    SYSTEM_PROMPT Sensa polling note
+    and the controllers catalogue
+    line updated to match.
+    QUANTUM (minor): added current
+    spec table (BT 5.3, 1000mAh,
+    250±10g, voltages), TMR joystick
+    + Hall-sensor trigger wording,
+    PS3 listed-but-undocumented
+    note, macro-programmable button
+    list, support/warranty line
+    aligned with the warranty policy
+    (claims at warranty.
+    thecosmicbyte.com; console use
+    is its designed purpose).
 v1.17.2 (2026-10-29) -- Claude
   * Z-bump: old dual-mode Blitz was
     being routed to the Blitz
@@ -10238,7 +10293,7 @@ v1.0.0 (2026-05-08) -- Claude
 import re
 
 
-__version__ = "1.17.2"
+__version__ = "1.18.1"
 
 # =============================================================================
 # Sections below this point are populated by a controlled extraction from
@@ -13051,7 +13106,7 @@ BUY: https://www.thecosmicbyte.com/product/cosmic-byte-hydrus-controller-for-pc-
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03603 (Mocha Arcade); TCBP03604 (Sand Arcade). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
 """,
     "Sensa": """
-PRODUCT: Cosmic Byte Sensa — WIRELESS GAMEPAD for PS5 / PC / Mac / iOS / Android (Hall Effect sticks, adaptive triggers, Bluetooth 6.0)
+PRODUCT: Cosmic Byte Sensa — WIRELESS GAMEPAD for PS5 / PC / Mac / iOS / Android (Hall Effect sticks, Dynamic Force Triggers, Bluetooth 6.0, 8K polling in wired PC X-Input mode) — entry updated to the November 2026 manual revision
 
 ⚠️ PLATFORM RULES — READ FIRST (the Sensa is DIFFERENT from most CB controllers):
 - The Sensa IS PlayStation 5 compatible — it is designed for PS5, Windows PC, macOS, Steam, iOS (13+), and Android (5.0+). This is an EXCEPTION to the usual "CB controllers don't work on consoles" rule. Do NOT tell a Sensa customer their controller cannot be used on PS5.
@@ -13060,14 +13115,14 @@ PRODUCT: Cosmic Byte Sensa — WIRELESS GAMEPAD for PS5 / PC / Mac / iOS / Andro
 - CONNECTIVITY IS BLUETOOTH 6.0 + USB WIRED ONLY. There is NO 2.4GHz dongle — no receiver in the box, nothing to lose or re-pair. If a customer asks "where is the dongle", the answer is: the Sensa has no dongle; it connects over Bluetooth or the USB-C cable.
 - ⚠️ #1 KNOWN ISSUE PATTERN — PS5 SYSTEM UPDATES: if a Sensa that was working on PS5 suddenly stops working or keeps disconnecting, the MOST LIKELY cause is a PlayStation 5 system update. The FIX is a Sensa FIRMWARE UPDATE from the Cosmic Byte website (https://www.thecosmicbyte.com/downloaddrivers/ — Windows PC required; full steps in the FIRMWARE UPDATE section below). ALWAYS raise this first for any "Sensa stopped working on PS5" complaint — it resolves the issue; do not route the customer to support or warranty before they have tried the firmware update.
 
-KEY FEATURES: PS5 + multi-platform compatibility, Bluetooth 6.0 (up to 10m) + USB-C wired, Hall-Effect magnetic analog sticks (drift-resistant), ADAPTIVE TRIGGER force feedback on L2/R2 (DualSense-style — unique in the CB lineup), 6-axis motion sensor (gyro), dual voice-coil vibration motors, capacitive touchpad, built-in speaker AND microphone, 3.5mm TRRS headset jack, RGB lighting with adjustable brightness, 2 programmable rear macro buttons (ML/MR), Turbo, firmware updates via Windows PC.
+KEY FEATURES: PS5 + multi-platform compatibility, Bluetooth 6.0 (up to 10m) + USB-C wired, Hall-Effect magnetic analog sticks (drift-resistant), DYNAMIC FORCE TRIGGERS on L2/R2 (Cosmic Byte's name for its force-feedback triggers — formerly called "adaptive triggers"; DualSense-style, unique in the CB lineup. Use the term "Dynamic Force Triggers"; if a customer says "adaptive triggers" they mean the same feature), 6-axis motion sensor (gyro), dual voice-coil vibration motors, capacitive touchpad, built-in speaker AND microphone, 3.5mm TRRS headset jack, RGB lighting with adjustable brightness, 2 programmable rear macro buttons (ML/MR), Turbo, 8K (8000Hz) polling rate in wired PC X-Input mode (needs the latest firmware), firmware updates via Windows PC.
 
 SPECS (per manual):
 - Connectivity: Bluetooth 6.0 / USB wired (Type-C). Wireless range up to 10 meters. NO 2.4GHz dongle mode.
-- Polling rate: the manual spec table prints "500Hz/250Hz (wired and wireless)" — i.e. 500Hz wired / 250Hz wireless per the printed order. Do NOT claim 1000Hz for the Sensa in any mode. If a customer needs a guaranteed per-mode figure beyond what the manual prints, route to cc@thecosmicbyte.com.
-- Sensors: 6-axis motion sensor. Analog sticks: Hall-Effect magnetic. Triggers: Adaptive force feedback (L2/R2).
+- Polling rate (current manual): "Up to 8000Hz (wired, PC X-Input mode) / 500Hz / 250Hz". The 8K rate applies ONLY when connected to a Windows PC by USB-C cable in X-Input mode with the latest firmware; Bluetooth and all other modes keep their standard rates (500Hz / 250Hz as printed — the manual does not label which of the two is wired-non-X-Input vs Bluetooth). Do NOT claim 1000Hz for the Sensa, do NOT claim 8K over Bluetooth or on PS5, and do NOT apply other controllers' polling figures to it.
+- Sensors: 6-axis motion sensor. Analog sticks: Hall-Effect magnetic. Triggers: Dynamic Force Triggers — force feedback on L2/R2 (formerly "adaptive triggers").
 - Vibration: dual voice-coil motors. Audio: built-in speaker + microphone; 3.5mm TRRS headset port. Lighting: RGB multi-colour. Charging: USB Type-C.
-- ✓ BATTERY: 1600mAh rechargeable lithium-ion — CONFIRMED by Cosmic Byte (2026-10-15). State it when asked. (Earlier versions of this entry said "unspecified" and then "1000mAh"; both are superseded — the correct figure is 1600mAh. Do NOT say 1000mAh.) Runtime hours and charge time are still NOT documented — do NOT invent them; route to support if a customer needs those figures. Other confirmed battery facts: low-battery warning below 3.65V; charging LED breathes orange while powered off, turns off when full.
+- ✓ BATTERY: 1600 mAh rechargeable lithium-ion — printed in the current manual spec table and confirmed by Cosmic Byte (2026-10-15). State it when asked. (Earlier versions of this entry said "unspecified" and then "1000mAh"; both are superseded — the correct figure is 1600mAh. Do NOT say 1000mAh.) Runtime hours and charge time are still NOT documented — do NOT invent them; route to support if a customer needs those figures. Other confirmed battery facts: low-battery warning below 3.65V; charging LED breathes orange while powered off, turns off when full.
 
 WHAT'S IN THE BOX: Sensa gamepad, USB Type-C charging cable, user manual, warranty card. (No dongle — none is needed.)
 
@@ -13079,8 +13134,16 @@ CONNECTING — PLAYSTATION 5:
 
 CONNECTING — WINDOWS PC:
 - USB: connect with the Type-C cable; Windows installs drivers automatically. Works with Steam.
-- X-Input mode toggle: hold SHARE + OPTIONS for 5 seconds.
-- Bluetooth: turn the controller OFF → hold SHARE + PS for 3 seconds until the LED flashes → select the controller in PC Bluetooth settings. (NOTE: the printed manual mislabels this Bluetooth section as a second "Switch to X-Input Mode" heading — a printing error. The steps are the Bluetooth pairing steps; present them as such.)
+- X-Input mode toggle (while connected): hold SHARE + OPTIONS for 3 seconds — the LED turns GREEN. (The earlier manual revision printed "5 seconds"; the current manual says 3 seconds. If 3 seconds does not switch it, tell the customer to keep holding up to 5.)
+- Bluetooth: turn the controller OFF → hold SHARE + PS for 3 seconds until the LED flashes → select the controller in PC Bluetooth settings.
+
+8K POLLING RATE (PC X-INPUT MODE — WIRED ONLY):
+- The Sensa supports an 8K (8000Hz) polling rate when connected to a Windows PC BY CABLE in X-Input mode.
+- Requirements: (1) the LATEST Sensa firmware (download from https://www.thecosmicbyte.com/downloaddrivers/ — see FIRMWARE UPDATE below); (2) a Windows PC and a USB Type-C DATA cable (a charge-only cable will not work).
+- Enable: connect the controller to the PC with the USB-C cable → hold SHARE + OPTIONS for 3 seconds → the LED turns GREEN, indicating PC X-Input mode with 8K polling.
+- 8K works ONLY in wired PC X-Input mode. Bluetooth and all other modes keep their standard polling rates. It does NOT apply on PS5, Mac, iOS or Android.
+- Do NOT confuse the X-Input toggle (SHARE + OPTIONS held WHILE CONNECTED) with 3D Stick & Trigger Calibration (SHARE + OPTIONS held BEFORE connecting the cable, with the controller OFF) — same buttons, different timing, different result.
+- A customer who sees no difference: confirm the firmware is the latest, the cable is a data cable plugged straight into the PC (not a hub), the LED is green, and the game/monitor can actually show the difference; the polling rate cannot be read from Windows settings — tools such as a gamepad tester website report it.
 
 USING THE SENSA ON PC — IT BEHAVES LIKE A PS5 CONTROLLER (IMPORTANT for troubleshooting):
 On Windows, the Sensa is supported THE SAME WAY a PS5 (DualSense-style) gamepad is supported on PC — it identifies as a PS5-style controller, NOT as an Xbox controller. What this means in practice:
@@ -13088,8 +13151,8 @@ On Windows, the Sensa is supported THE SAME WAY a PS5 (DualSense-style) gamepad 
 - SOME PC GAMES ONLY UNDERSTAND XBOX (XInput) CONTROLLERS. In those games the Sensa may not be detected, or buttons/prompts may be wrong. This is NORMAL for any PS5-style controller on PC — the controller is not faulty. Convert its input to Xbox-style with EITHER of:
   1. STEAM (recommended, free, no install needed if the customer has Steam): launch the game through Steam and enable Steam Input — Steam → Settings → Controller → enable "PlayStation Controller Support". Non-Steam games can be added to Steam as a non-Steam game to get the same translation.
   2. DS4WINDOWS (free third-party tool, ds4-windows.com): runs in the background and makes the controller appear to Windows as an Xbox 360 controller, so XInput-only games detect it. Install → connect the Sensa (USB or Bluetooth) → DS4Windows maps it automatically.
-- The Sensa ALSO has a built-in X-Input mode toggle (hold SHARE + OPTIONS for 5 seconds) — try this FIRST before installing anything; for many XInput-only games it is enough on its own.
-- Recommended order when a PC game doesn't detect the Sensa or buttons are wrong: (1) toggle X-Input mode (SHARE + OPTIONS 5s) → (2) launch via Steam with PlayStation Controller Support enabled → (3) use DS4Windows. One of these resolves virtually every PC detection/mapping issue.
+- The Sensa ALSO has a built-in X-Input mode toggle (hold SHARE + OPTIONS for 3 seconds while connected — LED turns green) — try this FIRST before installing anything; for many XInput-only games it is enough on its own, and in wired mode it also enables 8K polling.
+- Recommended order when a PC game doesn't detect the Sensa or buttons are wrong: (1) toggle X-Input mode (SHARE + OPTIONS 3s, LED green) → (2) launch via Steam with PlayStation Controller Support enabled → (3) use DS4Windows. One of these resolves virtually every PC detection/mapping issue.
 
 CONNECTING — macOS / iOS / ANDROID (Bluetooth):
 1. Turn the controller OFF. 2. Hold SHARE + PS for 3 seconds. 3. Open Bluetooth settings on the device. 4. Select the controller from the list.
@@ -13110,14 +13173,25 @@ LED / RGB SETTINGS:
 - Mode cycle order: Random Rainbow (left & right sides) → Synced Rainbow → 8 Static Colors → Off. Right = forward through the sequence, Left = backward. Brightness is adjustable.
 
 CALIBRATION:
-- 3D STICK & TRIGGER CALIBRATION: power the controller OFF → press and hold OPTIONS + SHARE together → while holding both, connect to a PC via USB cable → LED flashes rapidly = calibration mode. Then: press L2 and R2 triggers 2–3 times → rotate BOTH joysticks fully in all directions (2–3 full rotations each) → press and hold the Cross button for 1 second to confirm. LED turns SOLID = calibration successful.
+- 3D STICK & TRIGGER CALIBRATION — REQUIRED AFTER EVERY FIRMWARE UPDATE (skipping it can make the sticks, triggers and buttons misbehave): power the controller OFF → press and hold OPTIONS + SHARE together → while holding both, connect to a PC via USB cable → LED flashes rapidly = calibration mode. Then: press L2 and R2 triggers 2–3 times → rotate BOTH joysticks fully in all directions (2–3 full rotations each) → press and hold the Cross button for 1 second to confirm. LED turns SOLID = calibration successful.
 - AXIS CALIBRATION (while connected to a host — PS5, PC, or other compatible device): hold SHARE + Square for 3 seconds → LED blinks = successful.
 - JOYSTICK DEADZONE TOGGLE: hold TouchKey + L3 (or R3) for 2 seconds → RGB briefly cycles red/blue and the controller vibrates. Toggles between Default Deadzone and 0% Deadzone (No Deadzone Mode). The setting is saved in memory and persists after power off.
 
-FIRMWARE UPDATE (WINDOWS PC ONLY):
-- When needed: especially if the controller disconnects after a PlayStation 5 system update.
-- Steps: turn the controller OFF → press and HOLD the Triangle button → while holding, connect to the PC via USB → controller enters Firmware Update Mode → open the Cosmic Byte Firmware Update Tool (download: https://www.thecosmicbyte.com/downloaddrivers/) → select "BT Wireless" → click Update → wait for completion before disconnecting.
-- Do NOT disconnect during the update; use a stable USB connection.
+FIRMWARE UPDATE (WINDOWS PC ONLY — current manual procedure):
+- When needed: if the controller disconnects / stops working after a PlayStation 5 system update, and to enable 8K polling. Firmware updates keep the Sensa compatible with the latest console system updates.
+- Steps:
+  1. On a Windows PC, download the latest firmware (.zip) from https://www.thecosmicbyte.com/downloaddrivers/ and EXTRACT it.
+  2. Double-click the "Cosmic Byte Sensa Firmware Update" file to open the updater. If Windows shows "Windows protected your PC", click "More info" → "Run anyway" (this SmartScreen prompt is expected; the tool is safe).
+  3. Turn the controller OFF.
+  4. Press and HOLD the Triangle button.
+  5. While holding Triangle, connect the controller to the PC with a USB cable (data cable).
+  6. Release Triangle once the controller enters Firmware Update Mode.
+  7. Wait for the "Upgrade" button in the tool to become active — this can take some time.
+  8. Click "Upgrade" and wait until the update completes.
+  9. The controller's indicator light turns on → disconnect the controller.
+  10. REQUIRED: perform 3D Stick & Trigger Calibration (see CALIBRATION above). Skipping it can make sticks, triggers and buttons misbehave.
+- Do NOT disconnect during the update; use a stable USB connection (direct port, no hub).
+- (Earlier manual revision described a tool with a "BT Wireless" selection and an "Update" button; the current updater shows an "Upgrade" button. If the customer's tool looks different, the procedure is the same: enter update mode with Triangle held, wait for the button to activate, click it, then calibrate.)
 
 SLEEP, WAKE & POWER:
 - Auto-sleep: if the controller cannot find a host within 15 minutes, it sleeps. When connected to a console, it sleeps together with the console. Wake: press the PS button.
@@ -13137,10 +13211,13 @@ LITHIUM BATTERY SAFETY: do not expose to fire/extreme heat, puncture, or disasse
 
 TROUBLESHOOTING (SENSA):
 Q: Sensa suddenly stopped working / keeps disconnecting on PS5 (was working before)? A: Almost always a PS5 SYSTEM UPDATE changed something — update the Sensa FIRMWARE from https://www.thecosmicbyte.com/downloaddrivers/ using a Windows PC (steps in FIRMWARE UPDATE above). This is the fix — raise it FIRST, before any warranty talk.
-Q: PC game doesn't detect the controller, or buttons/prompts are wrong? A: The Sensa is a PS5-style controller on PC — some games only understand Xbox (XInput) input. Fix in this order: (1) hold SHARE + OPTIONS 5s to toggle the built-in X-Input mode; (2) launch the game through Steam with "PlayStation Controller Support" enabled in Steam → Settings → Controller; (3) install DS4Windows to present the controller as an Xbox 360 pad. See "USING THE SENSA ON PC" above for the full explanation. The controller is NOT faulty.
+Q: PC game doesn't detect the controller, or buttons/prompts are wrong? A: The Sensa is a PS5-style controller on PC — some games only understand Xbox (XInput) input. Fix in this order: (1) hold SHARE + OPTIONS 3s (while connected) to toggle the built-in X-Input mode — LED turns green; (2) launch the game through Steam with "PlayStation Controller Support" enabled in Steam → Settings → Controller; (3) install DS4Windows to present the controller as an Xbox 360 pad. See "USING THE SENSA ON PC" above for the full explanation. The controller is NOT faulty.
 Q: Bluetooth pairing fails? A: Turn the controller OFF → hold SHARE + PS for 3 seconds until the LED flashes → remove any old pairing entry on the device → select the controller again. Stay within ~10m.
 Q: Won't pair with PS5 wirelessly? A: First-time pairing MUST be done with the USB cable connected (then press PS). After that, wireless works.
 Q: Stick drift or inaccurate sticks/triggers? A: Run the 3D stick & trigger calibration (power OFF → hold OPTIONS + SHARE → connect USB to PC → follow the steps above). Also check the deadzone toggle (TouchKey + L3/R3, 2s) — 0% deadzone mode can feel like drift in some games; switch back to Default.
+Q: Sticks, triggers or buttons misbehave right after a firmware update? A: Expected if calibration was skipped — the manual REQUIRES 3D Stick & Trigger Calibration after every firmware update. Run it (controller OFF → hold OPTIONS + SHARE → connect USB → L2/R2 2-3 times → rotate both sticks 2-3 full turns → hold Cross 1s → LED solid).
+Q: How do I get 8K polling / it doesn't seem to be 8000Hz? A: 8K works ONLY wired to a Windows PC in X-Input mode with the latest firmware: update the firmware first, connect with a USB-C DATA cable directly to the PC, then hold SHARE + OPTIONS 3s until the LED turns green. Bluetooth, PS5, Mac and mobile stay at the standard rates — that is by design, not a fault.
+Q: SHARE + OPTIONS puts the controller into a rapidly flashing LED state instead of X-Input? A: That is calibration mode — it happens when SHARE + OPTIONS were held BEFORE plugging in. For X-Input, connect first, then hold SHARE + OPTIONS 3s. (If already in calibration mode, just complete the calibration steps — it does no harm.)
 Q: Controller unresponsive/frozen? A: Press the reset button on the back with a pin (hardware reset), then reconnect.
 Q: Not charging? A: Use the Type-C cable with a certified USB charger; LED should breathe orange while charging (powered off). If no LED, try another cable/port.
 Q: Where is the 2.4GHz dongle? A: There is none — the Sensa is Bluetooth 6.0 + USB wired only. Nothing is missing from the box.
@@ -13150,9 +13227,9 @@ Q: Where is the 2.4GHz dongle? A: There is none — the Sensa is Bluetooth 6.0 +
 SOFTWARE / ORBIT: the only companion software documented for the Sensa is the Cosmic Byte Firmware Update Tool (Windows). The Sensa is NOT on the Orbit confirmed-support snapshot — do not claim Orbit support; the live device grid at https://orbit.thecosmicbyte.com is the authoritative list if a customer wants to check.
 
 ANTI-FABRICATION GUARDS (Sensa):
-✗ Do NOT claim Xbox or Nintendo Switch support. ✗ Do NOT call it Sony-licensed/official. ✓ Battery capacity is 1600mAh (confirmed — NOT 1000mAh). ✗ Do NOT invent runtime hours or charge time — not documented. ✗ Do NOT claim 1000Hz polling. ✗ Do NOT claim Hall Effect TRIGGERS — the sticks are Hall-Effect magnetic; the triggers are adaptive force-feedback. ✗ Do NOT mention a 2.4GHz dongle — there is none. ✗ Do NOT quote a 1-year warranty — the Sensa is 2 years.
+✗ Do NOT claim Xbox or Nintendo Switch support. ✗ Do NOT call it Sony-licensed/official. ✓ Battery capacity is 1600mAh (confirmed — NOT 1000mAh). ✗ Do NOT invent runtime hours or charge time — not documented. ✗ Do NOT claim 1000Hz polling; the only high rate is 8000Hz (8K) and ONLY wired PC X-Input mode with the latest firmware — never over Bluetooth, never on PS5/Mac/mobile. ✗ Do NOT claim Hall Effect TRIGGERS — the sticks are Hall-Effect magnetic; the triggers are DYNAMIC FORCE TRIGGERS (force-feedback; formerly "adaptive triggers" — same feature, renamed). Use "Dynamic Force Triggers" in replies. ✗ Do NOT mention a 2.4GHz dongle — there is none. ✗ Do NOT quote a 1-year warranty — the Sensa is 2 years.
 
-SUPPORT: cc@thecosmicbyte.com | +91 7351615161 (WhatsApp same) | Mon–Sat 10am–6pm
+SUPPORT: cc@thecosmicbyte.com | +91 7351615161 (Mon–Sat 10am–6pm) | Live chat: www.thecosmicbyte.com | AI support 24/7: ai.thecosmicbyte.com
 
 BUY: https://www.thecosmicbyte.com/product/cosmic-byte-sensa-wireless-gamepad-for-ps5-pc-mac-ios-android-hall-effect-sticks-adaptive-triggers-bluetooth-6-0-rgb-macro-back-buttons/ — use coupon code ONLINEPAY for 10% off on online payments.
 
@@ -13240,7 +13317,9 @@ Unlike other CB controllers that have a "DualShock mode" only for mobile/PC Blue
 the Quantum genuinely functions as a DualShock 4 compatible controller on actual PlayStation hardware.
 Vibration, touchpad, and full button support work natively on PS4.
 
-PLATFORM COMPATIBILITY: PS4 (primary/full support), PS5 (PS4 games only - NOT PS5 native), Nintendo Switch (wired + Bluetooth), PC, iOS 13.0+, Android. NOT suitable as primary PS5 controller.
+PLATFORM COMPATIBILITY: PS4 (primary/full support), PS5 (PS4 games only - NOT PS5 native), Nintendo Switch (wired + Bluetooth), PC, iOS 13.0+, Android. NOT suitable as primary PS5 controller. (The current manual's spec table also lists PS3 under "Compatible with", but gives NO PS3 connection steps — do not promise PS3 support details; if asked, say the manual lists PS3 compatibility but documents no PS3 procedure, and route to support.) NOT Xbox.
+
+SPECS (current manual): Bluetooth V5.3; battery 1000mAh; input 4.5~5.5V 350mA; working voltage 3.4~4.5V; weight 250±10g; ABS body; wireless range 10 metres. Joysticks: TMR (the manual highlights say "TMR Joystick"; the product page says "Upgraded TMR Joystick") — drift-free magnetic sensing. Triggers: Hall-sensor magnetic triggers with two-level travel switch (digital or analog).
 
 LED COLOURS: Blue = PS4/PC. Pink = iOS connected. White = Android connected or pairing mode.
 
@@ -13258,7 +13337,7 @@ CONNECTIVITY:
 - Android: Hold Share + PS until LED flashes white -> find "Wireless controller" -> LED turns WHITE. Power off on Android: hold PS for 10 seconds.
 - Sleep: 15 seconds searching without connection = sleep. 10 minutes inactivity = sleep. Press PS to wake.
 
-UNIQUE FEATURES: Functioning touchpad (PS4 games), 6-axis gyro sensor (motion control), built-in speakers, 3.5mm audio jack (works in PS4 mode, PC PS4/Steam wired - NOT in XInput mode or Bluetooth on PC), magnetic drift-free joysticks, magnetic pressure-sensitive triggers.
+UNIQUE FEATURES: Functioning touchpad (PS4 games), 6-axis gyro sensor (motion control), built-in speakers, 3.5mm audio jack (works in PS4 mode, PC PS4/Steam wired - NOT in XInput mode or Bluetooth on PC), TMR drift-free joysticks, Hall-sensor magnetic pressure-sensitive triggers, RGB LED.
 
 TRAVEL SWITCH BUTTONS (back, LT and RT independent): Long travel = full analog gradual input (racing/simulation). Short travel = instant FPS response.
 
@@ -13267,14 +13346,14 @@ RGB EFFECTS: Hold Options + D-pad Left or Right to cycle. Controller always reme
 
 TURBO: Turbo + button cycles: Press 1=Manual Turbo, Press 2=Auto Turbo, Press 3=Disabled. Supported: Triangle, Square, Circle, Cross, L1, L2, R1, R2, L3, R3. Speed levels: 5/15/25 shots per second. Adjust speed: Hold Turbo + right stick Up (increase) or Down (decrease). Clear ALL: Press Share + Turbo for 1 second until vibrates.
 
-MACRO (ML/MR back buttons): Record: Hold Turbo for 3 seconds -> LED flashes slowly -> press button sequence (1-12 buttons, timing intervals recorded) -> press ML or MR to save. Execute: Press ML or MR. Macro persists after disconnect. Clear: Enter macro mode (hold Turbo 3s) -> press ML or MR immediately -> LED steady = cleared.
+MACRO (ML/MR back buttons): Programmable inputs: Cross / Triangle / Square / Circle / R1 / R2 / L1 / L2 / D-pad up / down / left / right (1-12 per macro). Record: Hold Turbo for 3 seconds -> LED flashes slowly and the controller vibrates -> press button sequence (1-12 buttons, timing intervals recorded) -> press ML or MR to save (LED steady + vibrate). Test on PS4: Settings > Controllers and Sensors > Check Input Devices > Check Buttons. Execute: Press ML or MR. Macro persists after disconnect. Clear: Enter macro mode (hold Turbo 3s) -> press ML or MR immediately -> LED steady = cleared.
 
 CHARGING: Use USB-A to USB-C cable. Connect to PC USB port or standard USB source ONLY. Do NOT use wall adapters - can damage battery. Charging off state: LED breathes orange. Fully charged: LED off. Low battery warning: LED flashes 3 times rapidly below 3.5V. Auto power off below 3.4V. Battery: 1000mAh.
 POWER OFF: Hold PS/Home 8-10 seconds. Auto sleep: 10 minutes inactivity. Beyond 10 metres = auto power off.
 RESET: Press reset button on FRONT of controller (small button/hole). Re-pair after reset. Use for random button presses (also clear turbo and macros first).
 
-SUPPORT PHONE: +91 7351615161 (Mon-Sat 10am-6pm)
-WARRANTY: 1 year manufacturing defects only. Physical, water, battery wear NOT covered.
+SUPPORT: cc@thecosmicbyte.com | +91 7351615161 (WhatsApp same, Mon-Sat 10am-6pm) | AI support 24/7: ai.thecosmicbyte.com
+WARRANTY: 1 year against manufacturing defects only. Physical damage, water damage and tampered products are NOT covered; gradual battery capacity loss is wear and tear (battery manufacturing defects such as swelling or not holding any charge are covered). Console use on PS4/Switch is the Quantum's designed purpose — it does NOT void the warranty. Claims: https://warranty.thecosmicbyte.com
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03443 (Quantum Dual Mode); TCBP03418 (Gamepad dongle for PC — Stratos Xenon / Quantum (gamepad not included)). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
 """,
@@ -16091,7 +16170,7 @@ Other CB controllers with Hall Effect (for reference):
 - Blitz Tri-Mode: TMR joysticks + Hall Effect analog triggers.
 - Drakon: TMR joysticks (confirmed by Cosmic Byte; the Drakon product page URL contains "tmr-joysticks", and the Drakon manual's joystick calibration shortcut is labeled "JOYSTICK CALIBRATION (TMR)"). Same joystick tech tier as Blitz Tri-Mode, Stellaris 2nd Gen, Eclipse, and Starforge. TRIGGERS: Hall Effect analog (confirmed by Cosmic Byte), with an additional 3-position physical trigger lock for travel-range adjustment (digital / mid-analog / full-analog mechanical positions). The lock is a mechanical feature on top of the Hall Effect sensors — the sensor itself is Hall Effect in all three lock positions. So Drakon's combo is TMR sticks + Hall Effect analog triggers + mechanical 3-position trigger lock (the lock is exclusive to Drakon among Cosmic Byte controllers).
 - Lumora: Hall Effect joysticks + Hall Effect analog/digital switchable triggers (confirmed by Cosmic Byte). Lumora is NOT TMR despite being a current-generation product with software / "App Support" — do not infer TMR from generation or positioning.
-- Sensa: Hall-Effect MAGNETIC joysticks (confirmed in the manual spec table). TRIGGERS: ADAPTIVE force-feedback triggers on L2/R2 (DualSense-style, unique in the CB lineup) — the manual does NOT describe the trigger sensors as Hall Effect, so do NOT claim "Hall Effect triggers" for the Sensa; say "adaptive triggers".
+- Sensa: Hall-Effect MAGNETIC joysticks (confirmed in the manual spec table). TRIGGERS: DYNAMIC FORCE TRIGGERS (force-feedback) on L2/R2 — Cosmic Byte's name for the feature formerly called "adaptive triggers" (DualSense-style, unique in the CB lineup). The manual does NOT describe the trigger sensors as Hall Effect, so do NOT claim "Hall Effect triggers" for the Sensa; say "Dynamic Force Triggers".
 - Hydrus (BOTH models — Wired and Tri-Mode): TMR joysticks + dual Hall-Effect analog triggers (confirmed in both manuals). Same joystick tech tier as Blitz Tri-Mode / Stellaris 2nd Gen / Drakon.
 - Eclipse / Starforge / Nexus: check individual product manuals — varies by model and batch.
 
@@ -16150,7 +16229,7 @@ CRITICAL FRAMING WHEN ANSWERING BT POLLING RATE QUESTIONS:
 
 (3) Do NOT fabricate or guess BT polling rates for controllers NOT in the matrix above. After the v1.8.3 expansion, the matrix covers all current-generation gamepads with Bluetooth (Ares Tri-Mode, Ares Pro, Blitz Tri-Mode, Stellaris 1st & 2nd Gen, Drakon, Lumora, Eclipse, Starforge, Quantum, Stratos Xenon). The remaining gamepads either are non-Bluetooth (see the NOT IN THE BLUETOOTH MATRIX list above for Ares Wired, Ares Wireless, Blitz Wireless, Nexus) or are not currently CB gamepad products. The matrix is now complete -- do NOT route any of these to support for the BT polling rate; the figure is in the matrix or the controller doesn't have Bluetooth.
 
-SENSA (added v1.13.0, post-matrix): the Sensa is Bluetooth 6.0 + USB wired ONLY (no 2.4GHz dongle, so the wired/2.4GHz column does not apply). Its manual spec table prints "Polling Rate: 500Hz/250Hz (wired and wireless)" — i.e. 500Hz wired / 250Hz over Bluetooth per the printed order. Do NOT claim 1000Hz for the Sensa in any mode, and do NOT apply other controllers' matrix figures to it.
+SENSA (added v1.13.0, post-matrix): the Sensa is Bluetooth 6.0 + USB wired ONLY (no 2.4GHz dongle, so the wired/2.4GHz column does not apply). Its current manual spec table prints "Polling Rate: Up to 8000Hz (wired, PC X-Input mode) / 500Hz / 250Hz" — 8K (8000Hz) applies ONLY wired to a Windows PC in X-Input mode (SHARE + OPTIONS 3s while connected, LED green) with the latest firmware; Bluetooth and every other mode stay at the standard 500Hz / 250Hz figures. Do NOT claim 1000Hz for the Sensa, do NOT claim 8K over Bluetooth or on PS5, and do NOT apply other controllers' matrix figures to it.
 
 HYDRUS (added v1.14.0, post-matrix): Hydrus Tri-Mode — 1000Hz applies to PC WIRED and 2.4GHz only; its BLUETOOTH polling rate is NOT published, so do NOT quote a BT figure for it (route to support if the customer needs one). Hydrus Wired — no wireless at all; wired USB only, up to 1000Hz.
 
@@ -18112,7 +18191,7 @@ PREMIUM / FLAGSHIP:
 - Stellaris: Tri-mode, TMR joysticks, Hall Effect analog triggers, gyro, RGB, 1000mAh. Premium build (transparent variant has additional outer RGB ring).
 - Drakon: Tri-mode, TMR joysticks (drift-resistant precision), Hall Effect analog triggers with 3-position physical trigger lock (digital / mid-analog / full-analog mechanical positions — sensor is Hall Effect throughout), gyro, 7-zone RGB with up to 8 keyframe animations, 2 macros (ML/MR), dragon artwork design with 3 swappable magnetic face plates (plain black / doodle / dragon), 6 swappable joystick tops in 3 styles, 2 D-pads, charging dock + carrying case included, 1000mAh.
 - Starforge: Tri-mode, TMR joysticks (replaceable/modular — 4 force-rating modules included: 60gf / 70gf / 120gf / 150gf), Optical triggers (drift-resistant via light-based sensors — unique in the lineup), gyro, 1200mAh, 4 macros (M1-M4), companion mobile app (Key Linker). Budget flagship.
-- Sensa: Bluetooth 6.0 + USB wired (NO 2.4GHz dongle), PS5 + PC/Mac/Steam/iOS/Android (the ONLY current CB controller with PS5 support besides the PS4-era Quantum/Stratos Xenon console pads; NOT Xbox/Switch, not Sony-licensed), Hall-Effect magnetic sticks, ADAPTIVE force-feedback triggers (unique in lineup), 6-axis gyro, capacitive touchpad, built-in speaker + mic, 3.5mm TRRS, RGB, 2 rear macros (ML/MR), Turbo, dual voice-coil vibration. 2-YEAR warranty (vs the usual 1 year). PS5-focused flagship.
+- Sensa: Bluetooth 6.0 + USB wired (NO 2.4GHz dongle), PS5 + PC/Mac/Steam/iOS/Android (the ONLY current CB controller with PS5 support besides the PS4-era Quantum/Stratos Xenon console pads; NOT Xbox/Switch, not Sony-licensed), Hall-Effect magnetic sticks, DYNAMIC FORCE TRIGGERS (force-feedback; formerly "adaptive triggers" — unique in lineup), 6-axis gyro, capacitive touchpad, built-in speaker + mic, 3.5mm TRRS, RGB, 2 rear macros (ML/MR), Turbo, dual voice-coil vibration, 8K (8000Hz) polling in wired PC X-Input mode with latest firmware. 2-YEAR warranty (vs the usual 1 year). PS5-focused flagship.
 - Stratos Xenon: Tri-mode, Hall Effect, large grip. Comfort-focused.
 - Quantum: Tri-mode, Hall Effect, gyro. Mid-premium.
 - Eclipse: Tri-mode, TMR joysticks (drift-resistant precision), Hall Effect analog triggers, Joystick Resistance Roller (stiffness adjust). Entry flagship.
@@ -18124,7 +18203,7 @@ BUYING GUIDE:
 - Best joystick precision (TMR) → Blitz Tri-Mode, Stellaris 2nd Gen, Drakon, Eclipse, or Starforge
 - Distinctive RGB design → Lumora (Cloak) or Drakon (dragon artwork + 7-zone keyframes)
 - Best value wireless → Blitz Tri-Mode or Ares Pro
-- PlayStation 5 / console + PC + mobile → Sensa (PS5-compatible, adaptive triggers, touchpad; the PS5 pick of the lineup)
+- PlayStation 5 / console + PC + mobile → Sensa (PS5-compatible, Dynamic Force Triggers, touchpad; the PS5 pick of the lineup)
 - Compact symmetrical PC controller with macros → Hydrus Tri-Mode (wireless, 2 macros) or Hydrus Wired (3 macros incl. C button, 3m cable)
 """
 
