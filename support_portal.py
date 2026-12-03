@@ -1,6 +1,6 @@
 """
 ==============================================================================
-COSMIC BYTE SUPPORT PORTAL  —  app version: 2.39.0
+COSMIC BYTE SUPPORT PORTAL  —  app version: 2.40.0
 ==============================================================================
 
 What this file is:
@@ -139,6 +139,68 @@ CHANGELOG FORMAT:
 CHANGELOG (newest entry first)
 ------------------------------------------------------------------------------
 
+v2.40.0 (2026-12-03) -- Claude
+  - MEMORY FIX (Render OOM restarts
+    on 24 Nov, 1 Dec, 3 Dec: "used
+    over 2GB"). Root cause: the
+    conversation log (42 MB / 15k
+    rows on disk) was re-read and
+    re-parsed in full on EVERY
+    Streamlit rerun (auto_daily_
+    digest() ran its refresh +
+    merge BEFORE checking whether a
+    digest was due), on every
+    customer message (log_
+    conversation), and twice per
+    admin rerun (render_admin),
+    with extra full copies parked
+    in st.session_state.log (never
+    read). Each parse allocates a
+    few hundred MB; overlapping
+    parses crossed the 2 GB limit.
+    Changes:
+    * _sync_log_from_disk_unlocked()
+      replaces every full re-parse:
+      remembers the byte offset of
+      the last line consumed and
+      tail-reads only NEW complete
+      lines (falls back to a full
+      reload if the file shrank or
+      the offset no longer sits on
+      a line boundary).
+    * auto_daily_digest() returns
+      immediately unless the date
+      has actually rolled over.
+    * get_merged_log() memoises the
+      merged+sorted view in the
+      shared store (keyed on log
+      version, row count, remote
+      fetch time) and builds it
+      from SHALLOW COPIES, so the
+      IST conversion no longer
+      mutates cached UTC rows (that
+      would otherwise have been
+      written back to disk by
+      update_feedback's rewrite).
+    * render_admin() no longer
+      re-parses the file or copies
+      the log into session state;
+      it reads the memoised merged
+      view directly.
+    * st.session_state.log
+      assignments removed (3x) --
+      nothing ever read it.
+    * _rewrite_log_to_disk() records
+      the new file size as the sync
+      offset so the next sync does
+      not misread.
+    * shared store gains
+      log_disk_offset, log_version,
+      merged_cache.
+    Expected: flat ~250-400 MB
+    instead of a 0.7-2 GB sawtooth.
+    No behaviour change for
+    customers or the admin view.
 v2.39.0 (2026-07-07) -- Claude
   - WebSocket bandwidth: render only
     the most recent 12 chat messages
@@ -5436,7 +5498,7 @@ v2.x (earlier, undated) -- User
 ==============================================================================
 """
 
-__version__ = "2.39.0"
+__version__ = "2.40.0"
 
 import streamlit as st
 
@@ -5812,6 +5874,10 @@ def _rewrite_log_to_disk(all_rows):
                 for r in all_rows:
                     f.write(json.dumps(r, ensure_ascii=False) + "\n")
             os.replace(tmp_path, LOG_FILE_PATH)
+            # v2.40.0: the cache IS the file now; record the new size so the
+            # incremental sync does not try to tail-read from a stale offset.
+            get_shared_store()["log_disk_offset"] = _current_log_file_size()
+            _bump_log_version()
     except Exception as e:
         print(f"[support_portal_v2] WARNING: log rewrite failed: {e}", flush=True)
 
@@ -5855,13 +5921,93 @@ def get_shared_store():
 
     The @st.cache_resource decorator means this runs ONCE per Render
     instance lifetime. Subsequent reads are served from RAM."""
+    rows = _load_log_from_disk()
     return {
-        "log": _load_log_from_disk(),
+        "log": rows,
         "last_digest_date": _load_digest_state(),
+        # v2.40.0: incremental-sync bookkeeping. log_disk_offset is the
+        # byte position just past the last complete line we consumed from
+        # LOG_FILE_PATH; log_version bumps on every cache mutation so
+        # memoised views (get_merged_log) know when to rebuild.
+        "log_disk_offset": _current_log_file_size(),
+        "log_version": 0,
+        "merged_cache": None,
     }
+
+def _current_log_file_size():
+    try:
+        return os.path.getsize(LOG_FILE_PATH) if LOG_FILE_PATH and os.path.exists(LOG_FILE_PATH) else 0
+    except OSError:
+        return 0
 
 def get_log():
     return get_shared_store()["log"]
+
+def _bump_log_version():
+    store = get_shared_store()
+    store["log_version"] = store.get("log_version", 0) + 1
+    store["merged_cache"] = None
+
+def _sync_log_from_disk_unlocked():
+    """v2.40.0: pull rows appended to LOG_FILE_PATH since the last sync
+    WITHOUT re-parsing the whole file. Caller must hold _log_disk_lock.
+
+    Reads only the bytes between the remembered offset and the current
+    file size, and consumes complete lines only (a line still being
+    written by a concurrent appender is left for the next sync).
+    Safety: if the file shrank, or the byte at the offset is not the
+    start of a JSON object, something rewrote the file behind our back
+    -> fall back to a full reload. Returns the shared cached list."""
+    store = get_shared_store()
+    cached = store["log"]
+    if LOG_FILE_PATH is None or not os.path.exists(LOG_FILE_PATH):
+        return cached
+    try:
+        size = os.path.getsize(LOG_FILE_PATH)
+    except OSError:
+        return cached
+    offset = store.get("log_disk_offset", 0)
+    if size == offset:
+        return cached
+    if size > offset:
+        try:
+            with open(LOG_FILE_PATH, "rb") as f:
+                f.seek(offset)
+                chunk = f.read(size - offset)
+        except Exception as e:
+            print(f"[support_portal_v2] WARNING: incremental log read failed: {e}", flush=True)
+            return cached
+        head = chunk.lstrip()[:1]
+        if head in (b"{", b""):
+            last_nl = chunk.rfind(b"\n")
+            if last_nl == -1:
+                return cached  # partial line in flight; retry next sync
+            text = chunk[:last_nl + 1].decode("utf-8", errors="replace")
+            added = 0
+            for line in text.splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if "Source" not in r:
+                    r["Source"] = "web"
+                cached.append(r)
+                added += 1
+            store["log_disk_offset"] = offset + last_nl + 1
+            if added:
+                _bump_log_version()
+            return cached
+    # File shrank or offset not on a line boundary: full reload (rare).
+    fresh = _load_log_from_disk_unlocked()
+    cached.clear()
+    cached.extend(fresh)
+    store["log_disk_offset"] = size
+    _bump_log_version()
+    print(f"[support_portal_v2] log cache fully reloaded ({len(fresh)} rows) -- file changed outside append path", flush=True)
+    return cached
 
 def _refresh_cached_log_from_disk():
     """v2.23.2: Rehydrate the cache_resource shared log from disk in place
@@ -5882,12 +6028,9 @@ def _refresh_cached_log_from_disk():
     """
     if LOG_FILE_PATH is None:
         return None
-    cached = get_shared_store()["log"]
+    # v2.40.0: incremental sync instead of a full re-parse.
     with _log_disk_lock:
-        fresh = _load_log_from_disk_unlocked()
-        cached.clear()
-        cached.extend(fresh)
-    return cached
+        return _sync_log_from_disk_unlocked()
 
 
 # ── v2.24.0: REMOTE DISCORD-ROW FETCH FROM THE BOT ─────────────────
@@ -6075,29 +6218,36 @@ def get_merged_log(force_remote=False):
     data. Never pass an index from get_merged_log() into
     update_feedback() -- the local-cache index won't match.
     """
-    local = list(get_log())
+    # v2.40.0: (1) sync new rows cheaply, (2) memoise the merged view so a
+    # rerun that changed nothing costs a dict lookup, not a 15k-row copy
+    # + sort, (3) build from SHALLOW COPIES so the IST conversion never
+    # mutates the cached UTC rows (which update_feedback writes to disk).
+    _refresh_cached_log_from_disk()
+    store = get_shared_store()
+    local_src = get_log()
     remote = _fetch_remote_discord_rows(force=force_remote)
-    if not remote:
-        # v2.29.0: convert each row's stored UTC Date/Time to IST for display.
-        for r in local:
-            _convert_row_to_ist(r)
-        return local  # no merge needed; preserves identity
+    fetch_cache = _bot_api_fetch_cache()
+    key = (store.get("log_version", 0), len(local_src), fetch_cache.get("fetched_at", 0.0), len(remote))
+    mc = store.get("merged_cache")
+    if mc is not None and mc.get("key") == key:
+        return mc["rows"]
     seen_keys = set()
     merged = []
-    for r in local:
-        key = _row_dedup_key(r)
-        seen_keys.add(key)
-        merged.append(r)
+    for r in local_src:
+        seen_keys.add(_row_dedup_key(r))
+        merged.append(dict(r))
     for r in remote:
         if _row_dedup_key(r) in seen_keys:
             continue
-        merged.append(r)
-    # v2.29.0: convert each merged row's stored UTC Date/Time to IST.
-    # MUST happen BEFORE the sort so the sort key compares IST values
-    # consistently across local + remote rows.
+        merged.append(dict(r))
+    # v2.29.0: convert each merged row's stored UTC Date/Time to IST
+    # (on the copies). MUST happen BEFORE the sort so the sort key
+    # compares IST values consistently across local + remote rows.
     for r in merged:
         _convert_row_to_ist(r)
-    merged.sort(key=_row_sort_key)
+    if remote:
+        merged.sort(key=_row_sort_key)
+    store["merged_cache"] = {"key": key, "rows": merged}
     return merged
 
 
@@ -6395,15 +6545,17 @@ def log_conversation(session_id, product, user_msg, ai_response, images=None, cl
             line = json.dumps(row, ensure_ascii=False) + "\n"
             cached = get_shared_store()["log"]
             with _log_disk_lock:
-                # 1) Pick up anything Discord wrote since our last sync.
-                disk_rows = _load_log_from_disk_unlocked()
-                cached.clear()
-                cached.extend(disk_rows)
+                # 1) v2.40.0: pick up anything appended since our last sync
+                #    (incremental tail read, not a full re-parse).
+                _sync_log_from_disk_unlocked()
                 # 2) Append the new row to cache and disk. Order: cache
                 #    first (cheap, in-memory), then disk (the durable record).
                 cached.append(row)
                 with open(LOG_FILE_PATH, "a", encoding="utf-8") as f:
                     f.write(line)
+                store = get_shared_store()
+                store["log_disk_offset"] = store.get("log_disk_offset", 0) + len(line.encode("utf-8"))
+                _bump_log_version()
         except Exception as e:
             # Mirror the pre-v2.23.2 behaviour: never raise from the
             # logging path. The portal must keep serving customers even
@@ -6443,14 +6595,11 @@ def update_feedback(row_idx, feedback, note=""):
     # returns None -- in that case fall back to the in-memory log so we
     # don't silently drop the feedback.
     refreshed = _refresh_cached_log_from_disk()
-    if refreshed is not None:
-        log = refreshed
-        st.session_state.log = log
-    else:
-        log = get_log()
+    log = refreshed if refreshed is not None else get_log()
     if row_idx is not None and 0 <= row_idx < len(log):
         log[row_idx]["Feedback"] = feedback
         log[row_idx]["Feedback Note"] = note
+        _bump_log_version()
         # v2.17.0: rewrite the on-disk log so the feedback persists too.
         # Full rewrite is fine at our volume (<10K rows = milliseconds).
         # No-op if persistent disk isn't mounted.
@@ -6560,9 +6709,11 @@ def auto_daily_digest():
     # accurate for any same-render Web feedback path, and (b)
     # get_merged_log() reads from the cache so the cache must be
     # current.
-    refreshed = _refresh_cached_log_from_disk()
-    if refreshed is not None:
-        st.session_state.log = refreshed
+    # v2.40.0: this runs on EVERY Streamlit rerun. Do the cheap date check
+    # FIRST -- the refresh + merge below used to execute unconditionally,
+    # which (at 15k rows) was the single largest memory churn in the app.
+    if today <= get_shared_store()["last_digest_date"]:
+        return
     rows_source = get_merged_log()
     if today > get_shared_store()["last_digest_date"] and rows_source:
         yesterday = get_shared_store()["last_digest_date"].strftime("%d %b %Y")
@@ -7881,10 +8032,9 @@ def render_admin():
     # from the admin path -- feedback widgets are chat-side -- but
     # belt-and-suspenders) targets a row index that's valid against
     # the local cache.
-    if LOG_FILE_PATH is not None:
-        fresh_log = _load_log_from_disk()
-        st.session_state.log = fresh_log
-    log = list(get_merged_log())
+    # v2.40.0: get_merged_log() syncs new rows incrementally and returns a
+    # memoised view -- no full re-parse and no per-session copy any more.
+    log = get_merged_log()
 
     if not log:
         st.info("No conversations logged yet.")
