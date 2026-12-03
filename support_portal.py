@@ -1,6 +1,6 @@
 """
 ==============================================================================
-COSMIC BYTE SUPPORT PORTAL  —  app version: 2.40.0
+COSMIC BYTE SUPPORT PORTAL  —  app version: 2.40.1
 ==============================================================================
 
 What this file is:
@@ -139,6 +139,23 @@ CHANGELOG FORMAT:
 CHANGELOG (newest entry first)
 ------------------------------------------------------------------------------
 
+v2.40.1 (2026-12-03) -- Claude
+  - UI: removed the ~150px blank
+    band above the header. Cause:
+    the padding-top:0 rules targeted
+    `.main .block-container`, but
+    current Streamlit renders the
+    container as stMainBlockContainer
+    so the 96px default padding
+    stayed; plus four zero-height
+    style-injection blocks each took
+    a 16px flex gap. New CSS targets
+    stMainBlockContainer (0.75rem),
+    hides pure-<style> markdown
+    blocks (their CSS still applies)
+    and takes the glow holder out of
+    flow. Verified live: header y
+    160px -> 12px, glow intact.
 v2.40.0 (2026-12-03) -- Claude
   - MEMORY FIX (Render OOM restarts
     on 24 Nov, 1 Dec, 3 Dec: "used
@@ -5498,7 +5515,7 @@ v2.x (earlier, undated) -- User
 ==============================================================================
 """
 
-__version__ = "2.40.0"
+__version__ = "2.40.1"
 
 import streamlit as st
 
@@ -5618,6 +5635,13 @@ h1,h2,h3,h4,h5,h6{font-family:'Bricolage Grotesque',serif!important;font-weight:
 section[data-testid="stMain"] > div:first-child{padding-top:0!important;}
 div[data-testid="stVerticalBlock"] > div:first-child{padding-top:0!important;}
 .appview-container .main .block-container{padding-top:0!important;}
+/* v2.40.1: current Streamlit renders the main container as stMainBlockContainer (not .main) -- the
+   zero-padding rules above never matched, leaving the 96px default top padding. Also collapse the
+   zero-height style-injection blocks and the fixed-position glow holder so they stop consuming the
+   16px flex gap each (4 x 16px). Measured: header moved from y=160 to y=12 with glow intact. */
+div[data-testid="stMainBlockContainer"],.stMainBlockContainer{padding-top:0.75rem!important;}
+div[data-testid="stElementContainer"]:has(> .stMarkdown [data-testid="stMarkdownContainer"] > style:only-child){display:none!important;}
+div[data-testid="stElementContainer"]:has(#cb-glow-bl){position:absolute!important;height:0!important;margin:0!important;padding:0!important;}
 [data-testid="stSidebar"]{background:var(--cb-bg-soft)!important;}
 
 .cb-header{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0 0.7rem;border-bottom:1px solid var(--cb-line);margin-bottom:0.8rem;position:relative;}
