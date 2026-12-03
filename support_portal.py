@@ -1,6 +1,6 @@
 """
 ==============================================================================
-COSMIC BYTE SUPPORT PORTAL  —  app version: 2.41.0
+COSMIC BYTE SUPPORT PORTAL  —  app version: 2.41.1
 ==============================================================================
 
 What this file is:
@@ -139,6 +139,15 @@ CHANGELOG FORMAT:
 CHANGELOG (newest entry first)
 ------------------------------------------------------------------------------
 
+v2.41.1 (2026-12-03) -- Claude
+  - Upload button: the generic
+    primary rule (same specificity,
+    declared later) was winning over
+    the uploader's secondary-outline
+    rule on Render's Streamlit.
+    Uploader selector made more
+    specific; Upload now renders as
+    the orange-outline secondary.
 v2.41.0 (2026-12-03) -- Claude
   - BRAND ALIGNMENT to Cosmic Byte
     Brand Guidelines v1.0 (July
@@ -5557,7 +5566,7 @@ v2.x (earlier, undated) -- User
 ==============================================================================
 """
 
-__version__ = "2.41.0"
+__version__ = "2.41.1"
 
 import streamlit as st
 
@@ -5725,8 +5734,8 @@ button[data-testid="stBaseButton-secondaryFormSubmit"],button[data-testid="stBas
 button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,button[data-testid="stBaseButton-primary"]:hover,button[data-testid="stBaseButton-secondary"]:hover{background:#F4F6F8!important;color:#101820!important;border-color:#F4F6F8!important;}
 div[class*="st-key-qq_"] button,div[class*="st-key-show_earlier_history"] button{background:transparent!important;color:var(--cb-ink-2)!important;border:1.5px solid rgba(184,190,196,.14)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;}
 div[class*="st-key-qq_"] button:hover,div[class*="st-key-show_earlier_history"] button:hover{color:var(--cb-ink)!important;border-color:rgba(184,190,196,.32)!important;background:var(--cb-surface-2)!important;}
-[data-testid="stFileUploader"] button{background:transparent!important;color:#F4F6F8!important;border:1.5px solid var(--cb-accent)!important;font-family:'Sora',sans-serif!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:0.04em!important;border-radius:100px!important;}
-[data-testid="stFileUploader"] button:hover{background:var(--cb-accent-soft)!important;color:#F4F6F8!important;}
+[data-testid="stFileUploader"] button,[data-testid="stFileUploader"] button[data-testid="stBaseButton-secondary"]{background:transparent!important;color:#F4F6F8!important;border:1.5px solid var(--cb-accent)!important;font-family:'Sora',sans-serif!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:0.04em!important;border-radius:100px!important;}
+[data-testid="stFileUploader"] button:hover,[data-testid="stFileUploader"] button[data-testid="stBaseButton-secondary"]:hover{background:var(--cb-accent-soft)!important;color:#F4F6F8!important;border-color:var(--cb-accent)!important;}
 button[data-testid^="stBaseButton"]:focus-visible{outline:2px solid var(--cb-accent)!important;outline-offset:2px!important;}
 
 /* File uploader — dark dashed dropzone */
