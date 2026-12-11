@@ -33,6 +33,35 @@ DEPLOYMENT sections at the top of the importing files.
 
 CHANGELOG
 ---------
+v1.19.0 (2026-12-11) -- Claude
+  * Y-bump: NEW DOWNLOADS HUB
+    https://www.thecosmicbyte.com/
+    downloads/ replaces the old
+    /downloaddrivers/ page. Every
+    live reference swapped (44 in
+    entries + SYSTEM_PROMPT; the
+    archival changelog is left as
+    is). Rule 7 rewritten: give the
+    PRODUCT-SPECIFIC page (/downloads/
+    <product>/), describes what the
+    hub and product pages show
+    (search, category tabs, software
+    / firmware with version-date-
+    release notes / PDF manuals,
+    notes box, Open Orbit), forbids
+    quoting firmware versions from
+    memory. New DOWNLOADS_HUB_URL +
+    DOWNLOAD_URLS (46 KB products ->
+    page) and a "DOWNLOADS:" line in
+    each of those entries (shared
+    pages noted: Ares, Hydrus,
+    Arcturus, Blitz). Pandora / Vanth
+    guards corrected: their pages
+    exist (manual only) -- still no
+    software. Not on the hub (no
+    line added): CosmoBuds X220 (only
+    X50 is listed), Orbit (web app),
+    Optical Switches.
 v1.18.1 (2026-11-14) -- Claude
   * Z-bump: Sensa triggers renamed
     by Cosmic Byte from "adaptive
@@ -10293,7 +10322,7 @@ v1.0.0 (2026-05-08) -- Claude
 import re
 
 
-__version__ = "1.18.1"
+__version__ = "1.19.0"
 
 # =============================================================================
 # Sections below this point are populated by a controlled extraction from
@@ -10457,7 +10486,7 @@ RESET: Pin into RESET hole on back for 2 seconds. Does NOT delete macros. Clears
 
 SOFTWARE (Cosmic Byte Lumora companion app — Windows ONLY):
 
-Download from https://www.thecosmicbyte.com/downloaddrivers/. Current software version is v1.3.4 (visible at the bottom-right of the app window). The Lumora is plug-and-play on Windows in all four connection modes for normal gamepad use; the software is OPTIONAL and only needed for customisation. There is no macOS build — Lumora works on macOS in 2.4GHz / Bluetooth / Wired modes for normal gamepad use, but software-only features below are not available on macOS.
+Download from https://www.thecosmicbyte.com/downloads/. Current software version is v1.3.4 (visible at the bottom-right of the app window). The Lumora is plug-and-play on Windows in all four connection modes for normal gamepad use; the software is OPTIONAL and only needed for customisation. There is no macOS build — Lumora works on macOS in 2.4GHz / Bluetooth / Wired modes for normal gamepad use, but software-only features below are not available on macOS.
 
 CONNECTION REQUIREMENT: software works over WIRED or 2.4GHz only. NOT in any Bluetooth mode (Standard or Gyro). If the customer reports the software won't detect their Lumora, first confirm they are NOT connected via Bluetooth.
 
@@ -10569,6 +10598,8 @@ The following are previously-observed hallucinations that the AI has produced wh
 If a customer reports a step that isn't in the manual, treat it as a customer mistake, not as a hidden feature -- ask them to check the manual flow above.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03555 (Black); TCBP03597 (White). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/lumora/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Stellaris": """
 COSMIC BYTE STELLARIS - TRI-MODE WIRELESS CONTROLLER - FULL MANUAL
@@ -10764,7 +10795,7 @@ Gen 1. Real, KB-documented Gen 2 features:
     for FPS/competitive (instant response). (Gen 1 had Hall Effect
     magnetic triggers but no analog/digital mode switch.)
   ✓ APP SUPPORT — PC companion software (download from
-    thecosmicbyte.com/downloaddrivers) for RGB customisation, button
+    thecosmicbyte.com/downloads/) for RGB customisation, button
     mapping, macro programming, vibration, trigger range, firmware
     updates. The controller back label has "App Support" in the top-
     left corner. (Gen 1 had NO PC software at all.)
@@ -10845,7 +10876,7 @@ BLUETOOTH POLLING RATE:
 GYRO (current Stellaris):
 - Native: Bluetooth mode only (Press Y + HOME for 3 sec, LED4 on).
 - Via companion software (works in Wired/2.4GHz, AND works in ANY game even without native gyro support):
-  * Connect Wired or 2.4GHz. Open Cosmic Byte software (https://www.thecosmicbyte.com/downloaddrivers/).
+  * Connect Wired or 2.4GHz. Open Cosmic Byte software (https://www.thecosmicbyte.com/downloads/).
   * Assign gyro to any button.
   * Activation modes: Always On / Toggle / Press and Hold.
   * Gyro output mimics joystick movement, so it works with any game that supports a joystick.
@@ -10853,7 +10884,7 @@ GYRO (current Stellaris):
 
 SOFTWARE (Cosmic Byte Stellaris software — Windows ONLY, current Stellaris / Gen 2 only):
 
-Download from https://www.thecosmicbyte.com/downloaddrivers/. The Stellaris is plug-and-play on Windows for normal gamepad use; the software is OPTIONAL and only needed for advanced customisation. There is no macOS / Linux / Android build. The software is for the current Gen 2 Stellaris ONLY -- Gen 1 (legacy) uses the Key Linker mobile app instead and is NOT compatible with this PC software (see the LEGACY GEN 1 section below).
+Download from https://www.thecosmicbyte.com/downloads/. The Stellaris is plug-and-play on Windows for normal gamepad use; the software is OPTIONAL and only needed for advanced customisation. There is no macOS / Linux / Android build. The software is for the current Gen 2 Stellaris ONLY -- Gen 1 (legacy) uses the Key Linker mobile app instead and is NOT compatible with this PC software (see the LEGACY GEN 1 section below).
 
 CONNECTION REQUIREMENT: software works in WIRED USB-C and 2.4GHz dongle modes. Bluetooth mode is for normal gamepad use only -- the software does NOT detect the controller over Bluetooth.
 
@@ -11027,7 +11058,7 @@ AUTO SLEEP: 30 seconds if not connected, 5 minutes if connected but inactive. Wa
 
 FIRMWARE UPDATE (current Stellaris):
 - Done THROUGH the Cosmic Byte companion software (same software used for RGB/macro/mapping config). There is NO separate firmware updater tool.
-- Process: download the Cosmic Byte software from https://www.thecosmicbyte.com/downloaddrivers/ → connect Stellaris via USB-C in WIRED mode → power on the controller → open the software → it should detect the controller automatically → use the firmware update option inside the software → do not disconnect during update.
+- Process: download the Cosmic Byte software from https://www.thecosmicbyte.com/downloads/ → connect Stellaris via USB-C in WIRED mode → power on the controller → open the software → it should detect the controller automatically → use the firmware update option inside the software → do not disconnect during update.
 - The current Stellaris does NOT support the Key Linker mobile app — Key Linker is for Gen 1 only. If a customer asks about Key Linker for the current Stellaris, the answer is "Key Linker is not used for this controller — use the PC companion software instead."
 
 CHARGING: 5V charger or PC USB ONLY. Fast chargers damage battery and void warranty. Battery: 1000mAh.
@@ -11395,6 +11426,8 @@ WARRANTY (BOTH GENS): 1 year manufacturing defects only. Physical damage, water 
 SUPPORT: cc@thecosmicbyte.com / +91 7351615161 (Mon-Sat 10am-6pm).
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03441 (Black); TCBP03442 (Transparent). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/stellaris/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Drakon": """
 COSMIC BYTE DRAKON - TRI-MODE WIRELESS CONTROLLER - FULL MANUAL
@@ -11666,7 +11699,7 @@ CONNECTIVITY:
 GYRO: Bluetooth mode ONLY natively (press Y + HOME for 3 sec, LED4 on).
 Via Cosmic Byte software (wired/2.4GHz):
 ON-THE-FLY GYRO (via Cosmic Byte software - works in ANY game even without native gyro support):
-- Connect via Wired or 2.4GHz. Open Cosmic Byte software (download from https://www.thecosmicbyte.com/downloaddrivers/).
+- Connect via Wired or 2.4GHz. Open Cosmic Byte software (download from https://www.thecosmicbyte.com/downloads/).
 - Assign gyro to any button of your choice.
 - Three activation modes:
   * Always On - Gyro is always active (good for racing/flight games).
@@ -11724,6 +11757,8 @@ WARRANTY: 1 year manufacturing defects only. Physical, water damage NOT covered.
 BATTERY CAPACITY — AUTHORITATIVE (do NOT regress): The Drakon battery is 1000mAh. An earlier version of this entry and some chat responses stated 600mAh — that was WRONG and has been corrected (confirmed by Cosmic Byte). If you ever recall, infer, or see "600mAh" for the Drakon, treat it as the stale/incorrect figure and use 1000mAh. Runtime is unchanged: 8-20 hours depending on RGB usage, with RGB auto-disabling at low battery. IMPORTANT — do NOT over-correct: the 600mAh figure is CORRECT for the Blitz Tri-Mode and Blitz Wireless (those genuinely are 600mAh) — only the Drakon's figure changed from 600 to 1000mAh. (Note: the Starforge is 1200mAh, NOT 600mAh — see its own entry.)
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03559 (Drakon Tri-Mode with charging dock + case). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/drakon/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Ares Pro": """
 COSMIC BYTE ARES PRO - TRI-MODE CONTROLLER - FULL MANUAL
@@ -11812,7 +11847,7 @@ generational upgrade over Gen 1. Real, KB-documented Gen 2 features:
     Gen 2. (Gen 1 has Hall Effect triggers too but no software range
     adjust.)
   ✓ APP SUPPORT — Cosmic Byte PC companion software (download from
-    thecosmicbyte.com/downloaddrivers) for: RGB customization, button
+    thecosmicbyte.com/downloads/) for: RGB customization, button
     mapping (Mappings tab), macro programming (Macro tab, 2 slots),
     stick deadzone/curve config, trigger range, vibration, firmware
     updates, auto-shutdown timing. The controller back label has
@@ -11857,7 +11892,7 @@ This is the version sold currently. Has companion software that handles all adva
 
 SOFTWARE (Cosmic Byte Ares Pro Software — Windows ONLY):
 
-Download from https://www.thecosmicbyte.com/downloaddrivers/. Current software version is v1.2.11 (visible at the bottom-right of the app window). The Ares Pro is plug-and-play on Windows for normal gamepad use; the software is OPTIONAL and only needed for customisation. There is no macOS / Linux / Android build — Ares Pro works on those platforms via its supported connection modes for normal gamepad use, but software-only features below are not available off Windows. The Cosmic Byte software ONLY works for the current Gen 2 Ares Pro (back label has "App Support" text); Gen 1 Ares Pro has no companion software at all (see SECTION 2 of this manual entry).
+Download from https://www.thecosmicbyte.com/downloads/. Current software version is v1.2.11 (visible at the bottom-right of the app window). The Ares Pro is plug-and-play on Windows for normal gamepad use; the software is OPTIONAL and only needed for customisation. There is no macOS / Linux / Android build — Ares Pro works on those platforms via its supported connection modes for normal gamepad use, but software-only features below are not available off Windows. The Cosmic Byte software ONLY works for the current Gen 2 Ares Pro (back label has "App Support" text); Gen 1 Ares Pro has no companion software at all (see SECTION 2 of this manual entry).
 
 CONNECTION REQUIREMENT: software works in WIRED USB-C mode AND in 2.4GHz Dongle mode. Both are supported by the Cosmic Byte Ares Pro Software on Windows. Bluetooth mode is NOT supported by the software — if a customer is paired via Bluetooth and reports the software won't detect their controller, ask them to switch to either USB-C wired or 2.4GHz dongle. Do NOT tell customers the software is "wired-only" — that's wrong (corrected in v1.10.8). Plug-and-play normal gamepad use still works in all three connection modes; only the software (RGB, button mapping, macros, firmware updates, stick/trigger config, etc.) requires Wired or 2.4GHz.
 
@@ -11910,7 +11945,7 @@ GENERAL SOFTWARE NOTES:
 - All settings are stored on the CONTROLLER itself (not just in the software), so they persist across PCs and across power cycles. The customer doesn't need to keep the software running for the settings to take effect.
 - Profile switching on the controller (Back + Right Joystick Up/Down) works without the software running once profiles are saved.
 - Software is WINDOWS ONLY. Do NOT direct macOS / Linux / Android users to a "Mac version" or similar -- none exists.
-- Software v1.2.11 (released Jan 2026) added the auto-shutdown adjustment (Extended Settings tab) and updated the on-controller vibration shortcut. If a customer is using an older software version and a feature is missing, suggest updating from the downloaddrivers page.
+- Software v1.2.11 (released Jan 2026) added the auto-shutdown adjustment (Extended Settings tab) and updated the on-controller vibration shortcut. If a customer is using an older software version and a feature is missing, suggest updating from the product's downloads page (https://www.thecosmicbyte.com/downloads/).
 
 FIRMWARE UPDATE (current Ares Pro): Done THROUGH the companion software. Connect Ares Pro via USB-C in WIRED mode → power on the controller → open the software → use the firmware update option inside the software → do NOT disconnect during update. There is NO separate firmware-updater tool for the current Ares Pro — the same software handles both configuration and firmware.
 
@@ -12077,6 +12112,8 @@ GENERAL GUIDANCE FOR VAGUE ARES PRO QUESTIONS:
 If a customer's message is just "Ares Pro" or a single-word product reference with no specific question, DO NOT assume they are asking about polling rate, Hall Effect, software, or any specific topic. ASK what they need help with -- pairing, software, RGB, charging, drift, calibration, etc. -- before launching into a how-to. Volunteering an unrequested technical breakdown is the exact context where the AI is most likely to hallucinate or propagate an out-of-date KB claim.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03529 (Black). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/ares-pro/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Nexus": """
@@ -12126,6 +12163,8 @@ WARRANTY:
 - Console use NOT covered.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03527 (Black); TCBP03528 (White); TCBP03606 (Nexus replacement dongle). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/nexus/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Ares Wired": """
@@ -12252,6 +12291,8 @@ WARRANTY:
 - Console use NOT covered.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03415 (Black); TCBP03416 (White). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/ares/ (shared page for all Ares Wired/Wireless variants). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Ares Wireless": """
@@ -12383,6 +12424,8 @@ GENERAL GUIDANCE FOR VAGUE ARES DONGLE QUESTIONS:
 If a customer's message is ambiguous about disconnect / unpair / switch (as it almost always is -- "disconnect" can mean unplug, unpair, or mode-switch), DO NOT pick one interpretation and generate a procedure. ASK the clarifying question above. Volunteering an unrequested multi-step procedure is the exact context where the AI is most likely to hallucinate, and where a fabrication is most likely to send the customer down a useless rabbit hole.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03352 (Black); TCBP03414 (White); TCBP03417 (Ares Wireless replacement dongle). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/ares/ (shared page for all Ares Wired/Wireless variants). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Blitz Tri-Mode": """
@@ -12674,7 +12717,7 @@ STEAM MODE (wired only): Power OFF. Hold R3. While holding, plug USB-C cable -> 
 GYRO: Bluetooth ONLY natively (press Y + HOME for 3 sec, LED4 on).
 Via Cosmic Byte software (wired/2.4GHz):
 ON-THE-FLY GYRO (via Cosmic Byte software - works in ANY game even without native gyro support):
-- Connect via Wired or 2.4GHz. Open Cosmic Byte software (download from https://www.thecosmicbyte.com/downloaddrivers/).
+- Connect via Wired or 2.4GHz. Open Cosmic Byte software (download from https://www.thecosmicbyte.com/downloads/).
 - Assign gyro to any button of your choice.
 - Three activation modes:
   * Always On - Gyro is always active (good for racing/flight games).
@@ -12769,6 +12812,8 @@ COMMON FAILURE MODES TO AVOID (BLITZ TRI-MODE AI-FACING NOTES)
   customer is asking for information, not to be sold to.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03484 (Black, Tri-Mode); TCBP03486 (Grey, Tri-Mode); TCBP03487 (White, Tri-Mode); TCBP03558 (Retro, Tri-Mode); TCBP03572 (Blitz Tri-Mode charging dock — Black (controller not included)); TCBP03573 (Blitz Tri-Mode charging dock — White (controller not included)). NOTE: a Blitz controller SKU with an A at the end (e.g. TCBP03484A) is the old Blitz Wireless dual-mode model, NOT this one — it has no Bluetooth and no software/Orbit support; use the Blitz Wireless entry. If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/blitz/ (one page for the Blitz Tri-Mode and the older dual-mode Blitz). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Blitz Wireless": """
@@ -12803,6 +12848,8 @@ KEY DIFFERENCES vs BLITZ TRI-MODE: 2.4GHz + wired ONLY (no Bluetooth), no gyro, 
 WARRANTY: 1 year manufacturing defects only. Physical, water damage NOT covered. Fast charger damage NOT covered.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03484A (Black, Dual Mode); TCBP03486A (Grey, Dual Mode); TCBP03487A (White, Dual Mode) — all 2.4GHz + wired, NO Bluetooth, DISCONTINUED. RULE: the old dual-mode Blitz uses the SAME SKU as the Blitz Tri-Mode with an "A" at the end (TCBP03484 = Tri-Mode Black, TCBP03484A = Dual Mode Black, and so on) — any Blitz SKU ending in A is THIS model, not the Tri-Mode. If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/blitz/ (one page for the Blitz Tri-Mode and the older dual-mode Blitz). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Eclipse": """
@@ -12907,7 +12954,7 @@ CONFIGURATION (Eclipse — IMPORTANT):
 
 FIRMWARE UPDATE (Eclipse — manual file path when available):
 - The Eclipse has no PC software, so firmware updates are NOT done through any software.
-- If a firmware update for the Eclipse is currently available, it is posted on https://www.thecosmicbyte.com/downloaddrivers/ or on the Eclipse product page on thecosmicbyte.com, along with the instructions for applying it. Customer downloads the file and follows the on-page instructions.
+- If a firmware update for the Eclipse is currently available, it is posted on https://www.thecosmicbyte.com/downloads/ or on the Eclipse product page on thecosmicbyte.com, along with the instructions for applying it. Customer downloads the file and follows the on-page instructions.
 - If no firmware update is currently posted on the website for the Eclipse, the controller is on the latest available firmware — there is nothing to install. Suggest checking the website periodically.
 - If the customer cannot locate firmware information and believes an update is needed, direct them to support (cc@thecosmicbyte.com) — do NOT invent a URL or filename.
 
@@ -12944,6 +12991,8 @@ GENERAL GUIDANCE FOR VAGUE ECLIPSE QUESTIONS:
 If a customer's message is just "Eclipse" or "eclips" with no specific question (as has happened in production logs), DO NOT assume they are asking about calibration / drift / any specific topic. ASK them what they need help with — pairing, calibration, RGB, macros, software, charging, etc. — before launching into a how-to. Volunteering an unrequested calibration walk-through wastes the customer's time and (as v1.4.1 demonstrated) is the exact context where the AI is most likely to hallucinate the steps.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03542 (Eclipse Tri-Mode). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/eclipse/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Hydrus Tri-Mode": """
@@ -13007,7 +13056,7 @@ FACTORY RESET: hold SELECT + L3 + R3 for 5 seconds. Clears: all Turbo + speeds, 
 
 BATTERY & CHARGING: 600mAh, >10–12 hours use, 2-hour charge via USB Type-C. Charging while in use: current mode LED breathes, solid when full. Charging while powered off: GREEN LED breathes, solid when full. LOW BATTERY: below 3.5V ±0.1V the RED LED flashes rapidly 10 seconds, repeating every minute; below 3.35V ±0.1V the controller auto-powers-off; insufficient battery may prevent power-on — charge promptly. Charging stops automatically at 45°C or −10°C (NTC protection) — charge within normal temperatures.
 
-FIRMWARE: the Tri-Mode manual documents NO firmware-update procedure — do NOT invent one (the HYDRUS WIRED has a documented upgrade mode; do not transfer it to the Tri-Mode). If firmware is ever needed, check https://www.thecosmicbyte.com/downloaddrivers/ or contact support.
+FIRMWARE: the Tri-Mode manual documents NO firmware-update procedure — do NOT invent one (the HYDRUS WIRED has a documented upgrade mode; do not transfer it to the Tri-Mode). If firmware is ever needed, check https://www.thecosmicbyte.com/downloads/ or contact support.
 
 SOFTWARE — COSMIC BYTE ORBIT (web-based): the Hydrus is fully configurable through Orbit, the free browser-based configurator at https://orbit.thecosmicbyte.com — nothing to download. Connect via USB cable or the 2.4GHz dongle (NOT Bluetooth), use Chrome/Edge/Brave/Opera on a DESKTOP computer, select the device, adjust and Apply (settings save to the device).
 
@@ -13035,6 +13084,8 @@ SUPPORT: cc@thecosmicbyte.com | +91 7351615161 (WhatsApp same) | Mon–Sat 10am�
 BUY: https://www.thecosmicbyte.com/product/cosmic-byte-hydrus-controller-for-pc-compact-symmetrical-tmr-sticks/ — the SAME product page covers both Hydrus models; the customer selects Wired or Tri-Mode on the page. Use coupon code ONLINEPAY for 10% off on online payments.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03599 (Mocha Arcade); TCBP03600 (Sand Arcade); TCBP03601 (Smoke); TCBP03602 (Frost). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/hydrus/ (shared page for Hydrus Wired and Tri-Mode). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Hydrus Wired": """
 PRODUCT: Cosmic Byte Hydrus Wired Controller — compact symmetrical PC-first wired controller (USB-A, 3m cable, TMR sticks, Hall-Effect triggers, 3 macro buttons)
@@ -13076,7 +13127,7 @@ MACRO PROGRAMMING (ML / MR / C — THREE macro buttons; the front C button is EX
 
 STICK CALIBRATION (for drift / off-centre input): with the controller CONNECTED, press CAPTURE + HOME — RGB PURPLE flashes = calibration mode → briefly press A (LED flashes rapidly) → rotate both sticks through 3+ full circles (no excessive force) → press each trigger fully 3 times → briefly press A again to exit. Success returns it to normal mode.
 
-FIRMWARE UPGRADE MODE (PC): hold SELECT + START while plugging the USB cable into the computer — the controller enters upgrade mode. Firmware files/tools: https://www.thecosmicbyte.com/downloaddrivers/.
+FIRMWARE UPGRADE MODE (PC): hold SELECT + START while plugging the USB cable into the computer — the controller enters upgrade mode. Firmware files/tools: https://www.thecosmicbyte.com/downloads/.
 
 FACTORY RESET: hold SELECT + L3 + R3 for 5 seconds — restores ALL settings to factory defaults (Turbo assignments + speed, vibration strength, Auto Turbo, circle/square mode, D-Pad/stick swap, A/B/X/Y swap, keyboard & mouse mode, input-mode defaults, and all macro programming).
 
@@ -13104,6 +13155,8 @@ SUPPORT: cc@thecosmicbyte.com | +91 7351615161 (WhatsApp same) | Mon–Sat 10am�
 BUY: https://www.thecosmicbyte.com/product/cosmic-byte-hydrus-controller-for-pc-compact-symmetrical-tmr-sticks/ — the SAME product page covers both Hydrus models; the customer selects Wired or Tri-Mode on the page. Use coupon code ONLINEPAY for 10% off on online payments.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03603 (Mocha Arcade); TCBP03604 (Sand Arcade). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/hydrus/ (shared page for Hydrus Wired and Tri-Mode). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Sensa": """
 PRODUCT: Cosmic Byte Sensa — WIRELESS GAMEPAD for PS5 / PC / Mac / iOS / Android (Hall Effect sticks, Dynamic Force Triggers, Bluetooth 6.0, 8K polling in wired PC X-Input mode) — entry updated to the November 2026 manual revision
@@ -13113,7 +13166,7 @@ PRODUCT: Cosmic Byte Sensa — WIRELESS GAMEPAD for PS5 / PC / Mac / iOS / Andro
 - NOT supported: Xbox (any generation) and Nintendo Switch — the manual does not list them. Do not claim Xbox/Switch support.
 - NOT Sony-licensed: per the manual's trademark disclaimer, the Sensa is an independently developed product and is NOT licensed, sponsored, or endorsed by Sony. Never call it an "official" or "licensed" PS5 controller — say "PS5-compatible".
 - CONNECTIVITY IS BLUETOOTH 6.0 + USB WIRED ONLY. There is NO 2.4GHz dongle — no receiver in the box, nothing to lose or re-pair. If a customer asks "where is the dongle", the answer is: the Sensa has no dongle; it connects over Bluetooth or the USB-C cable.
-- ⚠️ #1 KNOWN ISSUE PATTERN — PS5 SYSTEM UPDATES: if a Sensa that was working on PS5 suddenly stops working or keeps disconnecting, the MOST LIKELY cause is a PlayStation 5 system update. The FIX is a Sensa FIRMWARE UPDATE from the Cosmic Byte website (https://www.thecosmicbyte.com/downloaddrivers/ — Windows PC required; full steps in the FIRMWARE UPDATE section below). ALWAYS raise this first for any "Sensa stopped working on PS5" complaint — it resolves the issue; do not route the customer to support or warranty before they have tried the firmware update.
+- ⚠️ #1 KNOWN ISSUE PATTERN — PS5 SYSTEM UPDATES: if a Sensa that was working on PS5 suddenly stops working or keeps disconnecting, the MOST LIKELY cause is a PlayStation 5 system update. The FIX is a Sensa FIRMWARE UPDATE from the Cosmic Byte website (https://www.thecosmicbyte.com/downloads/ — Windows PC required; full steps in the FIRMWARE UPDATE section below). ALWAYS raise this first for any "Sensa stopped working on PS5" complaint — it resolves the issue; do not route the customer to support or warranty before they have tried the firmware update.
 
 KEY FEATURES: PS5 + multi-platform compatibility, Bluetooth 6.0 (up to 10m) + USB-C wired, Hall-Effect magnetic analog sticks (drift-resistant), DYNAMIC FORCE TRIGGERS on L2/R2 (Cosmic Byte's name for its force-feedback triggers — formerly called "adaptive triggers"; DualSense-style, unique in the CB lineup. Use the term "Dynamic Force Triggers"; if a customer says "adaptive triggers" they mean the same feature), 6-axis motion sensor (gyro), dual voice-coil vibration motors, capacitive touchpad, built-in speaker AND microphone, 3.5mm TRRS headset jack, RGB lighting with adjustable brightness, 2 programmable rear macro buttons (ML/MR), Turbo, 8K (8000Hz) polling rate in wired PC X-Input mode (needs the latest firmware), firmware updates via Windows PC.
 
@@ -13139,7 +13192,7 @@ CONNECTING — WINDOWS PC:
 
 8K POLLING RATE (PC X-INPUT MODE — WIRED ONLY):
 - The Sensa supports an 8K (8000Hz) polling rate when connected to a Windows PC BY CABLE in X-Input mode.
-- Requirements: (1) the LATEST Sensa firmware (download from https://www.thecosmicbyte.com/downloaddrivers/ — see FIRMWARE UPDATE below); (2) a Windows PC and a USB Type-C DATA cable (a charge-only cable will not work).
+- Requirements: (1) the LATEST Sensa firmware (download from https://www.thecosmicbyte.com/downloads/ — see FIRMWARE UPDATE below); (2) a Windows PC and a USB Type-C DATA cable (a charge-only cable will not work).
 - Enable: connect the controller to the PC with the USB-C cable → hold SHARE + OPTIONS for 3 seconds → the LED turns GREEN, indicating PC X-Input mode with 8K polling.
 - 8K works ONLY in wired PC X-Input mode. Bluetooth and all other modes keep their standard polling rates. It does NOT apply on PS5, Mac, iOS or Android.
 - Do NOT confuse the X-Input toggle (SHARE + OPTIONS held WHILE CONNECTED) with 3D Stick & Trigger Calibration (SHARE + OPTIONS held BEFORE connecting the cable, with the controller OFF) — same buttons, different timing, different result.
@@ -13180,7 +13233,7 @@ CALIBRATION:
 FIRMWARE UPDATE (WINDOWS PC ONLY — current manual procedure):
 - When needed: if the controller disconnects / stops working after a PlayStation 5 system update, and to enable 8K polling. Firmware updates keep the Sensa compatible with the latest console system updates.
 - Steps:
-  1. On a Windows PC, download the latest firmware (.zip) from https://www.thecosmicbyte.com/downloaddrivers/ and EXTRACT it.
+  1. On a Windows PC, download the latest firmware (.zip) from https://www.thecosmicbyte.com/downloads/ and EXTRACT it.
   2. Double-click the "Cosmic Byte Sensa Firmware Update" file to open the updater. If Windows shows "Windows protected your PC", click "More info" → "Run anyway" (this SmartScreen prompt is expected; the tool is safe).
   3. Turn the controller OFF.
   4. Press and HOLD the Triangle button.
@@ -13210,7 +13263,7 @@ RESET: if the controller becomes unresponsive, press the reset button on the bac
 LITHIUM BATTERY SAFETY: do not expose to fire/extreme heat, puncture, or disassemble; use certified USB chargers; dispose per local e-waste regulations.
 
 TROUBLESHOOTING (SENSA):
-Q: Sensa suddenly stopped working / keeps disconnecting on PS5 (was working before)? A: Almost always a PS5 SYSTEM UPDATE changed something — update the Sensa FIRMWARE from https://www.thecosmicbyte.com/downloaddrivers/ using a Windows PC (steps in FIRMWARE UPDATE above). This is the fix — raise it FIRST, before any warranty talk.
+Q: Sensa suddenly stopped working / keeps disconnecting on PS5 (was working before)? A: Almost always a PS5 SYSTEM UPDATE changed something — update the Sensa FIRMWARE from https://www.thecosmicbyte.com/downloads/ using a Windows PC (steps in FIRMWARE UPDATE above). This is the fix — raise it FIRST, before any warranty talk.
 Q: PC game doesn't detect the controller, or buttons/prompts are wrong? A: The Sensa is a PS5-style controller on PC — some games only understand Xbox (XInput) input. Fix in this order: (1) hold SHARE + OPTIONS 3s (while connected) to toggle the built-in X-Input mode — LED turns green; (2) launch the game through Steam with "PlayStation Controller Support" enabled in Steam → Settings → Controller; (3) install DS4Windows to present the controller as an Xbox 360 pad. See "USING THE SENSA ON PC" above for the full explanation. The controller is NOT faulty.
 Q: Bluetooth pairing fails? A: Turn the controller OFF → hold SHARE + PS for 3 seconds until the LED flashes → remove any old pairing entry on the device → select the controller again. Stay within ~10m.
 Q: Won't pair with PS5 wirelessly? A: First-time pairing MUST be done with the USB cable connected (then press PS). After that, wireless works.
@@ -13234,6 +13287,8 @@ SUPPORT: cc@thecosmicbyte.com | +91 7351615161 (Mon–Sat 10am–6pm) | Live cha
 BUY: https://www.thecosmicbyte.com/product/cosmic-byte-sensa-wireless-gamepad-for-ps5-pc-mac-ios-android-hall-effect-sticks-adaptive-triggers-bluetooth-6-0-rgb-macro-back-buttons/ — use coupon code ONLINEPAY for 10% off on online payments.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03598 (Black). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/sensa/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Starforge": """
 COSMIC BYTE STARFORGE - TRI-MODE CONTROLLER - FULL MANUAL
@@ -13295,7 +13350,7 @@ CONFIGURATION (Starforge — IMPORTANT):
 
 FIRMWARE UPDATE (Starforge — manual file path when available):
 - The Starforge has no PC software, so firmware updates are NOT done through any software.
-- If a firmware update for the Starforge is currently available, it is posted on https://www.thecosmicbyte.com/downloaddrivers/ or on the Starforge product page on thecosmicbyte.com, along with the instructions for applying it. Customer downloads the file and follows the on-page instructions.
+- If a firmware update for the Starforge is currently available, it is posted on https://www.thecosmicbyte.com/downloads/ or on the Starforge product page on thecosmicbyte.com, along with the instructions for applying it. Customer downloads the file and follows the on-page instructions.
 - If no firmware update is currently posted on the website for the Starforge, the controller is on the latest available firmware — there is nothing to install. Suggest checking the website periodically.
 - If the customer cannot locate firmware information and believes an update is needed, direct them to support (cc@thecosmicbyte.com) — do NOT invent a URL or filename.
 
@@ -13306,6 +13361,8 @@ WARRANTY: 1 year manufacturing defects only. Physical, water damage NOT covered.
 BATTERY CAPACITY — AUTHORITATIVE (do NOT regress): The Starforge battery is 1200mAh (runtime 10-12 hours, charge 3-4 hours). An earlier catalogue line and some chat responses stated 600mAh — that was WRONG and has been corrected (confirmed by Cosmic Byte). If you ever recall, infer, or see "600mAh" for the Starforge, treat it as the stale/incorrect figure and use 1200mAh. (The 600mAh figure is correct for the Blitz Tri-Mode and Blitz Wireless, NOT the Starforge.)
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03541 (Starforge Tri-Mode). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/starforge/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Quantum": """
@@ -13356,6 +13413,8 @@ SUPPORT: cc@thecosmicbyte.com | +91 7351615161 (WhatsApp same, Mon-Sat 10am-6pm)
 WARRANTY: 1 year against manufacturing defects only. Physical damage, water damage and tampered products are NOT covered; gradual battery capacity loss is wear and tear (battery manufacturing defects such as swelling or not holding any charge are covered). Console use on PS4/Switch is the Quantum's designed purpose — it does NOT void the warranty. Claims: https://warranty.thecosmicbyte.com
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03443 (Quantum Dual Mode); TCBP03418 (Gamepad dongle for PC — Stratos Xenon / Quantum (gamepad not included)). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/quantum/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Stratos Xenon": """
@@ -13424,6 +13483,8 @@ WARRANTY:
 - Support: +91 7351615161 (Mon-Sat 10am-6pm), cc@thecosmicbyte.com.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03287 (Stratos Xenon); TCBP03418 (Gamepad dongle for PC — Stratos Xenon / Quantum (gamepad not included)). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/stratos-xenon/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Velox": """
@@ -13465,7 +13526,7 @@ TROUBLESHOOTING:
 
 SOFTWARE (Cosmic Byte Velox companion app — Windows ONLY):
 
-Download from https://www.thecosmicbyte.com/downloaddrivers/. Software is currently v1.0.0.5 (visible at the bottom-left of the app window). The Velox is plug-and-play on macOS in all 3 modes (wired / 2.4GHz / Bluetooth) for normal mouse use, but software-only features below are NOT available on macOS — there is no macOS build. Do NOT direct macOS users to a "macOS version" of the software; none exists.
+Download from https://www.thecosmicbyte.com/downloads/. Software is currently v1.0.0.5 (visible at the bottom-left of the app window). The Velox is plug-and-play on macOS in all 3 modes (wired / 2.4GHz / Bluetooth) for normal mouse use, but software-only features below are NOT available on macOS — there is no macOS build. Do NOT direct macOS users to a "macOS version" of the software; none exists.
 
 App layout overview:
 - TOP-LEFT BADGE: shows current connection mode (e.g. "2.4Ghz Mode" when connected via the dongle).
@@ -13549,6 +13610,8 @@ WARRANTY:
 - Support: +91 7351615161 (Mon-Sat 10am-6pm), WhatsApp: +91 7351615161, cc@thecosmicbyte.com.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03543 (Black); TCBP03544 (White). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/velox/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Atlas Mouse": """
@@ -13577,7 +13640,7 @@ POLLING RATE:
 
 BATTERY: 500mAh built-in. ON/OFF switch controls wireless power.
 
-SOFTWARE: 5 buttons fully programmable via Cosmic Byte software (Windows only). Download from https://www.thecosmicbyte.com/downloaddrivers/.
+SOFTWARE: 5 buttons fully programmable via Cosmic Byte software (Windows only). Download from https://www.thecosmicbyte.com/downloads/.
 
 TROUBLESHOOTING:
 - Not responding: check ON/OFF switch is ON. Check L1 for battery. Try different USB port for receiver. Re-pair: switch between modes using M button.
@@ -13588,6 +13651,8 @@ WARRANTY: 1 year manufacturing defects only. Physical, water damage, tampered pr
 Support: +91 7351615161 (Mon-Sat 10am-6pm), cc@thecosmicbyte.com.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03535 (Black); TCBP03536 (White). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/atlas/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Aether Mouse": """
@@ -13622,13 +13687,15 @@ TROUBLESHOOTING:
 - Bluetooth not pairing: device must support BLE. Remove old pairing first. Hold L+M+R 3s for pairing mode.
 - Cursor erratic: use mousepad, lower DPI, check for interference.
 
-SOFTWARE: All 6 buttons programmable via Cosmic Byte software (Windows ONLY). Download from https://www.thecosmicbyte.com/downloaddrivers/.
+SOFTWARE: All 6 buttons programmable via Cosmic Byte software (Windows ONLY). Download from https://www.thecosmicbyte.com/downloads/.
 macOS NOTE: The Aether works as a plug-and-play mouse on macOS for normal use. However, there is NO dedicated macOS software — software-only features (custom DPI beyond presets, button remapping, RGB customization) are Windows-only. Do NOT direct macOS users to a "macOS version" — none exists.
 
 WARRANTY: 1 year manufacturing defects only. Physical, water damage NOT covered.
 Support: +91 7351615161 (Mon-Sat 10am-6pm), cc@thecosmicbyte.com.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03537 (Black); TCBP03538 (White). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/aether/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Umbra Mouse": """
@@ -13666,6 +13733,8 @@ WARRANTY: 1 year manufacturing defects only. Physical, water damage NOT covered.
 Support: +91 7351615161 (Mon-Sat 10am-6pm), cc@thecosmicbyte.com.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03539 (Black); TCBP03540 (White). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/umbra/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Firestorm Mouse": """
@@ -13707,6 +13776,8 @@ WARRANTY: 1 year manufacturing defects only. Water, physical damage NOT covered.
 Support: +91 7351615161 (Mon-Sat 10am-6pm), cc@thecosmicbyte.com.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03430 (Black); TCBP03436 (White). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/firestorm/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Ignis Mouse": """
@@ -13735,7 +13806,7 @@ SENSOR: PixArt 3311, 1000Hz polling, Huano switches (20M clicks).
 SLEEP: Auto-sleep after inactivity. Press any button to wake. Centre switch = OFF when storing.
 
 SOFTWARE: DPI up to 24000, macros, button customisation. Windows XP/Vista/7/8/10/11.
-Download from https://www.thecosmicbyte.com/downloaddrivers/. macOS not officially supported for software.
+Download from https://www.thecosmicbyte.com/downloads/. macOS not officially supported for software.
 
 TROUBLESHOOTING:
 - No RGB is normal - by design.
@@ -13748,6 +13819,8 @@ WARRANTY: 1 year manufacturing defects only. Water, physical damage NOT covered.
 Support: +91 7351615161 (Mon-Sat 10am-6pm), cc@thecosmicbyte.com.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03548 (CB Amber); TCBP03550 (Black); TCBP03551 (White). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/ignis/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Raptor Mouse": """
@@ -13768,7 +13841,7 @@ DPI: Press DPI button near scroll wheel to cycle through levels (800-4800).
 RGB: 11 RGB effects on body and logo (controlled by the mouse hardware — no software customisation).
 
 SOFTWARE: NONE. The Raptor Mouse does NOT have any companion software.
-Do NOT direct customers to thecosmicbyte.com/downloaddrivers/ for this model
+Do NOT direct customers to thecosmicbyte.com/downloads/ for this model
 — that page is for other Cosmic Byte mice (Helios, Atlas, Ignis, Firestorm,
 Aether, Velox, etc.). If a customer asks about software for the Raptor, the
 correct answer is that this model has no companion software; all functions
@@ -13793,6 +13866,8 @@ WARRANTY: 1 year manufacturing defects only. Water, physical damage NOT covered.
 Support: +91 7351615161 (Mon-Sat 10am-6pm), cc@thecosmicbyte.com.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03492 (Raptor Dual Mode). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/raptor/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Helios Mouse": """
@@ -14068,7 +14143,7 @@ to the mouse's onboard memory so they travel to any PC."
 
 ═══════════════════════════════════════════════════════════════════════
 
-SOFTWARE TROUBLESHOOTING (Windows only): Run as Administrator if not detecting mouse. Use wired mode for first detection. Reconnect mouse after installing the software. The "Cosmic Byte Helios Mouse" software is downloadable from thecosmicbyte.com/downloaddrivers/ — confirm the customer has the Helios-specific download, NOT a generic CB mouse driver.
+SOFTWARE TROUBLESHOOTING (Windows only): Run as Administrator if not detecting mouse. Use wired mode for first detection. Reconnect mouse after installing the software. The "Cosmic Byte Helios Mouse" software is downloadable from thecosmicbyte.com/downloads/ — confirm the customer has the Helios-specific download, NOT a generic CB mouse driver.
 
 TROUBLESHOOTING:
 - Not powering on: Charge 30 minutes. Check power switch is ON. Wired mode works regardless of switch position.
@@ -14084,6 +14159,8 @@ TROUBLESHOOTING:
 WARRANTY: 1 year manufacturing defects only. Physical, water damage NOT covered.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03556 (Black); TCBP03557 (Dragon Black). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/helios/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Hypernova Mouse": """
@@ -14112,7 +14189,7 @@ CONNECTIVITY (Tri-Mode: Wired + 2.4GHz + Bluetooth):
 
 DONGLE PAIRING (only needed if the dongle is NOT pre-paired or pairing is lost):
 The dongle is typically pre-paired with the mouse at the factory. If the dongle does not detect the mouse, follow these steps:
-1. Open the Hypernova companion software on the PC (Windows only -- download from https://www.thecosmicbyte.com/downloaddrivers/).
+1. Open the Hypernova companion software on the PC (Windows only -- download from https://www.thecosmicbyte.com/downloads/).
 2. Slide the mouse's bottom switch to 2.4G mode.
 3. Connect the dongle to the PC via USB cable.
 4. Follow the on-screen pairing instructions in the software.
@@ -14124,7 +14201,7 @@ INITIAL CONNECT-TO-PC FLOW (per the Hypernova user manual):
 1. Unpack the mouse, remove any plastic film from the mouse feet.
 2. Connect the mouse via USB cable, OR plug the dongle into a PC USB port.
 3. The mouse will be detected by Windows within 5-30 seconds.
-4. Download the Hypernova software from the Cosmic Byte website (https://www.thecosmicbyte.com/downloaddrivers/).
+4. Download the Hypernova software from the Cosmic Byte website (https://www.thecosmicbyte.com/downloads/).
 5. Install the software. NOTE: some antivirus programs may try to block the install because the software may not be in their database yet. The manual explicitly recommends temporarily disabling the antivirus during install. This is documented behaviour, NOT malware.
 6. Once installed, RESTART the PC for the driver to fully load.
 7. The mouse is now ready. Customise via the software.
@@ -14169,7 +14246,7 @@ SPARE BATTERY (per manual):
 - Same fast-charger restriction applies to the spare battery -- standard charger only.
 
 SOFTWARE (Windows ONLY):
-- Download from https://www.thecosmicbyte.com/downloaddrivers/.
+- Download from https://www.thecosmicbyte.com/downloads/.
 - Configure: DPI levels and presets, polling rate, button remapping, macros, RGB lighting, lift-off distance, debounce time.
 - Antivirus may flag the installer (per manual). Temporarily disable antivirus during install if this happens.
 - After install, restart the PC for the driver to fully load.
@@ -14237,6 +14314,8 @@ The AI should always default to:
 These three channels work for every CB product including Hypernova.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03491 (Hypernova Tri-Mode). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/hypernova/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Phantom TKL": """
@@ -14289,7 +14368,7 @@ POWER AND BATTERY:
 - Charging: Use the included USB-C cable. Red = charging. Light turns off when fully charged.
 - Software works in wired mode AND wireless mode (2.4G and Bluetooth)
 
-SOFTWARE: Download from https://www.thecosmicbyte.com/downloaddrivers/
+SOFTWARE: Download from https://www.thecosmicbyte.com/downloads/
 - v1.0.0.4 (March 2026): Fixed icon and software resolution display.
 - v1.0.0.3 (Nov 2025): Fixed Debounce Time Adjustment issue.
 Always use the latest version from the official website. (software page). Windows only. Lets you remap keys, customise per-key RGB, set macros. Keyboard must be connected via USB-C for software to detect it.
@@ -14301,7 +14380,7 @@ In-app Device Info (Settings > Device Info), as shown 2026-05-22:
 - Device model: Phantom TKL Wireless
 - Firmware version: V3.0.0 (USB)
 - Software version: V2.0.0
-NOTE: the in-app "Software version" field (V2.0.0) is numbered separately from the official download-page version history (which lists builds like v1.0.0.4). Do NOT claim they are the same number or try to reconcile them — just tell customers to install the LATEST build from https://www.thecosmicbyte.com/downloaddrivers/.
+NOTE: the in-app "Software version" field (V2.0.0) is numbered separately from the official download-page version history (which lists builds like v1.0.0.4). Do NOT claim they are the same number or try to reconcile them — just tell customers to install the LATEST build from https://www.thecosmicbyte.com/downloads/.
 
 The software has FIVE sections, opened from the left-hand sidebar icons:
 
@@ -14353,6 +14432,8 @@ RETURN POLICY: 7-day replacement for transit damage or manufacturing defects.
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon-Sat 10am-6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03549 (Black, Red Switch (Pre-Lubed) — Tri-Mode). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/phantom-tkl-tri-mode-gasket/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Phantom TKL Wired": """
@@ -14402,7 +14483,7 @@ GAME LIGHTING MODES:
   Set key colours: Press a key repeatedly to cycle — 1st press = Red, 2nd = Orange, 3rd = Yellow, 4th = Green, 5th = Cyan, 6th = Blue, 7th = Purple, 8th = White, 9th = Off
   Save: Press FN + ~ again to save and exit
 
-SOFTWARE: Download from https://www.thecosmicbyte.com/downloaddrivers/
+SOFTWARE: Download from https://www.thecosmicbyte.com/downloads/
 - v1.0.0.4 (March 2026): Fixed icon and software resolution display.
 - v1.0.0.3 (Nov 2025): Fixed Debounce Time Adjustment issue.
 Always use the latest version from the official website. (Windows only). Enables per-key RGB customisation, macros, and key remapping. Visit the Phantom TKL product page on the website > Software & User Manual tab > download.
@@ -14422,6 +14503,8 @@ RETURN POLICY: 7-day replacement for transit damage or manufacturing defects.
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon-Sat 10am-6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03495 (White, Red Switch (Pre-Lubed)); TCBP03498 (Black, Red Switch (Pre-Lubed)). NOTE: TCBP03494 "Phantom Gasket Mechanical Wired Swappable Keyboard" (full-size, no "TKL") is a DISCONTINUED, no-longer-sold model NOT documented in this KB — do not apply the TKL entry's layout/shortcuts to it; give general help only and route specifics to support. If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/phantom-tkl/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Pandora": """
@@ -14486,7 +14569,7 @@ CUSTOM BACKLIGHT RECORDING — clarification on what this feature actually does:
 ✓ CORRECT FRAMING when a customer asks "does every key support multi-colour light / per-key RGB":
 "No — the Pandora has Rainbow RGB, where each LED has a fixed colour determined by its position on the keyboard (rainbow gradient across the layout). You can't reassign which colour a specific key shows — that's a hardware design choice on this model. What you CAN customise: 20 preset effects, brightness (6 levels), animation speed (5 levels), and the custom recording feature (which controls which keys participate in an animation, not their colours). If you want true per-key programmable RGB (the gaming-keyboard kind where each key can be set to any colour via software), the Pandora doesn't support that — you'd need a keyboard model with companion software for that capability."
 
-NO COMPANION SOFTWARE: the Pandora is a hardware-only keyboard with NO Windows software, NO macOS software, and NO companion app of any kind. All backlight customisation (effects, brightness, animation speed, custom recording) is via the FN+key combinations documented above. Do NOT direct customers to https://www.thecosmicbyte.com/downloaddrivers/ for the Pandora -- there is nothing there for this model. If a customer asks about "advanced control" or "per-key RGB software" for the Pandora, the honest answer is that everything possible on this keyboard is already accessible via the FN+key combos; for fancier per-key RGB or macros, they'd need a different CB keyboard model that has software support.
+NO COMPANION SOFTWARE: the Pandora is a hardware-only keyboard with NO Windows software, NO macOS software, and NO companion app of any kind. All backlight customisation (effects, brightness, animation speed, custom recording) is via the FN+key combinations documented above. The downloads page DOES have a Pandora entry (https://www.thecosmicbyte.com/downloads/pandora-tkl/) -- for the USER MANUAL only; there is no software or firmware to download for this model, so do not tell customers to "install the software" for it. If a customer asks about "advanced control" or "per-key RGB software" for the Pandora, the honest answer is that everything possible on this keyboard is already accessible via the FN+key combos; for fancier per-key RGB or macros, they'd need a different CB keyboard model that has software support.
 
 TROUBLESHOOTING:
 - Keyboard not detected: Try a different USB port. Try a different cable. Test on another PC.
@@ -14502,6 +14585,8 @@ RETURN POLICY: 7-day replacement for transit damage or manufacturing defects.
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon-Sat 10am-6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03372 (Blue Switch); TCBP03373 (Red Switch). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/pandora-tkl/ (user manual only — no software/firmware for this model). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Vanth": """
@@ -14566,7 +14651,7 @@ CUSTOM BACKLIGHT RECORDING — clarification on what this feature actually does:
 ✓ CORRECT FRAMING when a customer asks "does every key support multi-colour light / per-key RGB":
 "No — the Vanth has Rainbow RGB, where each LED has a fixed colour determined by its position on the keyboard (rainbow gradient across the layout). You can't reassign which colour a specific key shows — that's a hardware design choice on this model. What you CAN customise: 20 preset effects, brightness (6 levels), animation speed (5 levels), and the custom recording feature (which controls which keys participate in an animation, not their colours). If you want true per-key programmable RGB (the gaming-keyboard kind where each key can be set to any colour via software), the Vanth doesn't support that — you'd need a keyboard model with companion software for that capability."
 
-NO COMPANION SOFTWARE: the Vanth is a hardware-only keyboard with NO Windows software, NO macOS software, and NO companion app of any kind. All backlight customisation (effects, brightness, animation speed, custom recording) is via the FN+key combinations documented above. Do NOT direct customers to https://www.thecosmicbyte.com/downloaddrivers/ for the Vanth -- there is nothing there for this model. If a customer asks about "advanced control" or "per-key RGB software" for the Vanth, the honest answer is that everything possible on this keyboard is already accessible via the FN+key combos; for fancier per-key RGB or macros, they'd need a different CB keyboard model that has software support.
+NO COMPANION SOFTWARE: the Vanth is a hardware-only keyboard with NO Windows software, NO macOS software, and NO companion app of any kind. All backlight customisation (effects, brightness, animation speed, custom recording) is via the FN+key combinations documented above. The downloads page DOES have a Vanth entry (https://www.thecosmicbyte.com/downloads/vanth/) -- for the USER MANUAL only; there is no software or firmware to download for this model, so do not tell customers to "install the software" for it. If a customer asks about "advanced control" or "per-key RGB software" for the Vanth, the honest answer is that everything possible on this keyboard is already accessible via the FN+key combos; for fancier per-key RGB or macros, they'd need a different CB keyboard model that has software support.
 
 TROUBLESHOOTING:
 - Keyboard not detected: Try different USB port. Different cable. Test on another PC.
@@ -14583,6 +14668,8 @@ RETURN POLICY: 7-day replacement for transit damage or manufacturing defects.
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon-Sat 10am-6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03370 (Blue Switch); TCBP03371 (Red Switch). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/vanth/ (user manual only — no software/firmware for this model). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Artemis Wireless": """
@@ -14653,7 +14740,7 @@ CUSTOM BACKLIGHT RECORDING:
 SWITCH SWAPPING:
 Step 1: Remove keycap with keycap puller. Step 2: Use switch puller on both sides, squeeze and pull straight up. Step 3: Insert new switch straight down until it clicks. Compatible: Outemu Blue, Red, Brown or any Outemu swappable switches.
 
-SOFTWARE: Download from https://www.thecosmicbyte.com/downloaddrivers/
+SOFTWARE: Download from https://www.thecosmicbyte.com/downloads/
 - v1.0.0.4 (March 2026): Fixed icon and software resolution display.
 - v1.0.0.3 (Nov 2025): Fixed Debounce Time Adjustment issue.
 Always use the latest version from the official website.. Windows only. Per-key RGB, macros, key remapping. Keyboard must be in wired mode for software to work.
@@ -14674,6 +14761,8 @@ RETURN POLICY: 7-day replacement for transit damage or manufacturing defects.
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon-Sat 10am-6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03440 (CB-GK-40 Artemis Wired + Wireless + Bluetooth 68-key). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/cb-gk-40-artemis/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Artemis": """
@@ -14712,7 +14801,7 @@ BACKLIGHT CONTROLS:
 SWITCH SWAPPING:
 Step 1: Remove keycap with keycap puller. Step 2: Squeeze switch puller on both sides of switch, pull straight up. Step 3: Insert new switch straight down until it clicks. Compatible: Outemu Blue, Red, Brown or any Outemu swappable switches. Buy from thecosmicbyte.com.
 
-SOFTWARE: Download from https://www.thecosmicbyte.com/downloaddrivers/
+SOFTWARE: Download from https://www.thecosmicbyte.com/downloads/
 - v1.0.0.4 (March 2026): Fixed icon and software resolution display.
 - v1.0.0.3 (Nov 2025): Fixed Debounce Time Adjustment issue.
 Always use the latest version from the official website.. Windows only. Enables per-key RGB customization, macros, key remapping. IMPORTANT: Use only the official software from the Artemis product page. Older third-party software versions can cause LED firmware issues.
@@ -14731,6 +14820,8 @@ RETURN POLICY: 7-day replacement for transit damage or manufacturing defects.
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon-Sat 10am-6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03346 (Black, Blue Switch); TCBP03386 (Black, Red Switch); TCBP03395 (White, Blue Switch). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/artemis-68/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Arcturus 65": """
@@ -14779,6 +14870,8 @@ RGB CONTROLS (Arcturus 65): FN + Backslash = change effect | FN + [ / ] = speed 
 FACTORY RESET (Arcturus 65): hold FN + Space for 3 seconds. (The 65 uses FN + Space — the 75 and 98 use FN + ESC.)
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03560 (Black Amber); TCBP03561 (Black Red); TCBP03562 (White Amber); TCBP03563 (White Red). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/arcturus/ (one page for Arcturus 65 / 75 / 98). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Arcturus 75": """
 COSMIC BYTE ARCTURUS 75 — TRI-MODE 75% GASKET MECHANICAL KEYBOARD
@@ -14824,6 +14917,8 @@ RGB CONTROLS (Arcturus 75): FN + Backslash = effect | FN + Enter = color | FN + 
 FACTORY RESET (Arcturus 75): hold FN + ESC for 3 seconds. (The 75 and 98 use FN + ESC — the 65 uses FN + Space.)
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03564 (Black Amber); TCBP03565 (Black Red); TCBP03566 (White Amber); TCBP03567 (White Red). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/arcturus/ (one page for Arcturus 65 / 75 / 98). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Arcturus 98": """
 COSMIC BYTE ARCTURUS 98 — TRI-MODE 98% GASKET MECHANICAL KEYBOARD
@@ -14871,6 +14966,8 @@ FACTORY RESET (Arcturus 98): hold FN + ESC for 3 seconds. (The 75 and 98 use FN 
 NOTE: The Arcturus 98 is the near-full-size (98%) member of the family with a numpad. Its manual spec table lists the RGB as SMD bottom-mounted LEDs (south-facing) — same placement family as the 65/75.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03568 (Black Amber); TCBP03569 (Black Red); TCBP03570 (White Amber); TCBP03571 (White Red). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/arcturus/ (one page for Arcturus 65 / 75 / 98). Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Firefly TKL": """
 COSMIC BYTE FIREFLY TKL — WIRED 87-KEY MECHANICAL KEYBOARD (CB-GK-16 / CB-GK-18)
@@ -14878,7 +14975,7 @@ COSMIC BYTE FIREFLY TKL — WIRED 87-KEY MECHANICAL KEYBOARD (CB-GK-16 / CB-GK-1
 WIRED ONLY. 87-key TKL layout (no numpad). Outemu swappable switches. Per-key RGB. Adjustable height legs. Compact design.
 
 VARIANTS: CB-GK-16 (Outemu Blue switches — tactile, clicky) | CB-GK-18 (Outemu Red switches — linear, quiet)
-SPECS: 87 keys US layout. Outemu swappable switches, 50M keystrokes. 1000Hz polling rate. 1.6m braided cable, detachable USB-C port. 360x127x40mm, 800g. Full key anti-ghosting. 11 lighting animations, 18 preset RGB configurations. Adjustable height via fold-out legs. Software: Windows (download from https://www.thecosmicbyte.com/downloaddrivers/).
+SPECS: 87 keys US layout. Outemu swappable switches, 50M keystrokes. 1000Hz polling rate. 1.6m braided cable, detachable USB-C port. 360x127x40mm, 800g. Full key anti-ghosting. 11 lighting animations, 18 preset RGB configurations. Adjustable height via fold-out legs. Software: Windows (download from https://www.thecosmicbyte.com/downloads/).
 
 WHAT'S IN THE BOX: Keyboard, USB-C cable, keycap puller, switch puller, 2 extra switches, user manual.
 
@@ -14900,7 +14997,7 @@ FN KEY SHORTCUTS (based on Firefly model):
 - FN + ESC (hold 3s): Factory reset — restores all defaults
 - Multimedia controls available via FN + F-key row
 
-SOFTWARE: Download from https://www.thecosmicbyte.com/downloaddrivers/
+SOFTWARE: Download from https://www.thecosmicbyte.com/downloads/
 - v1.0.0.4 (March 2026): Fixed icon and software resolution display.
 - v1.0.0.3 (Nov 2025): Fixed Debounce Time Adjustment issue.
 Always use the latest version from the official website. (Windows only). Full per-key RGB customization, macro programming, key remapping. Check thecosmicbyte.com Firefly TKL product page for latest software version.
@@ -14919,6 +15016,8 @@ RETURN POLICY: 7-day replacement for transit damage or manufacturing defects.
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon-Sat 10am-6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03312 (Black, Blue Switch (USB-C)); TCBP03328 (Black, Red Switch (USB-C)); TCBP03396 (White, Red Switch (USB-C)). NOTE: TCBP03393 "CB-GK-34 Firefly Hot Swappable Keyboard (Outemu Red)" is a DISCONTINUED, no-longer-sold Firefly model that is NOT documented in this KB — do not apply this entry's CB-GK-16/18 specs or shortcuts to a CB-GK-34; give general help only and route specifics to support. If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/firefly-tkl/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Trinity": """
@@ -14988,7 +15087,7 @@ CUSTOM BACKLIGHT RECORDING (5 custom groups):
 SWITCH SWAPPING (OPTICAL — must use optical switches only):
 Step 1: Remove keycap with keycap puller. Step 2: Squeeze switch puller, pull straight up. Step 3: Insert optical switch straight down until it clicks. WARNING: Only use optical swappable switches — mechanical switches will damage the keyboard.
 
-SOFTWARE: Download from https://www.thecosmicbyte.com/downloaddrivers/
+SOFTWARE: Download from https://www.thecosmicbyte.com/downloads/
 - v1.0.0.4 (March 2026): Fixed icon and software resolution display.
 - v1.0.0.3 (Nov 2025): Fixed Debounce Time Adjustment issue.
 Always use the latest version from the official website.. Windows only. IMPORTANT: Software only works when keyboard is connected via USB-C wired mode. Wireless modes do not support software.
@@ -15009,6 +15108,8 @@ RETURN POLICY: 7-day replacement for transit damage or manufacturing defects.
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon-Sat 10am-6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03438 (Wired); TCBP03439 (Wireless). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/trinity/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Astra": """
@@ -15081,7 +15182,7 @@ Step 2: Squeeze switch puller on both sides, pull straight up.
 Step 3: Insert new switch straight down until it clicks.
 Buy switches from thecosmicbyte.com.
 
-SOFTWARE: Download from https://www.thecosmicbyte.com/downloaddrivers/
+SOFTWARE: Download from https://www.thecosmicbyte.com/downloads/
 - v1.0.0.4 (March 2026): Fixed icon and software resolution display.
 - v1.0.0.3 (Nov 2025): Fixed Debounce Time Adjustment issue.
 Always use the latest version from the official website.. Windows only. Must be in wired mode — Bluetooth mode does not support software.
@@ -15102,6 +15203,8 @@ RETURN POLICY: 7-day replacement for transit damage or manufacturing defects.
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon-Sat 10am-6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03405 (CB-GK-33 Astra). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/cb-gk-33-astra/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Ares Tri-Mode": """
@@ -15254,6 +15357,8 @@ ANTI-HALLUCINATION GUARD (Ares Tri-Mode — read before answering)
 ✓ VAGUE QUESTION GUIDANCE: If a customer's message is just "Ares" (without specifying Tri-Mode, Pro, Wired, or Wireless), ASK them which Ares variant they have BEFORE answering — there are four distinct SKUs in the Ares family with materially different specs. Example: "Which Ares are you using — Ares Tri-Mode, Ares Pro, Ares Wired, or Ares Wireless? They have different connectivity and features, so the answer depends on the model." Once they confirm, proceed with the relevant entry's content.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03545 (Black); TCBP03546 (White); TCBP03605 (Ares Tri-Mode replacement dongle (1000Hz)). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/ares-tri-mode/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "CryoCore": """
@@ -15314,7 +15419,7 @@ Q: Mic not working? A: Mic firmly plugged in → mic switch slid to ON → selec
 Q: No audio? A: Turn the volume dial up → set the CryoCore as default output.
 
 LEGACY — OLD / DISCONTINUED CryoCore (7.1, 32Ω) — ONLY for customers who still own the old unit:
-- Setup: connect USB → download the driver from https://www.thecosmicbyte.com/downloaddrivers/ → extract and run setup.exe → enable 7.1 Surround in that software → in Windows Sound Settings select "CB CryoCore" as output AND input.
+- Setup: connect USB → download the driver from https://www.thecosmicbyte.com/downloads/ → extract and run setup.exe → enable 7.1 Surround in that software → in Windows Sound Settings select "CB CryoCore" as output AND input.
 - THX Spatial Audio is NOT supported on this hardware. Do not install it for the old model.
 - Old-unit troubleshooting: not detected → reinstall the setup.exe driver, try another USB port, set "CB CryoCore" as default; no 7.1 → enable 7.1 in the driver software; mic → switch slid UP (ON) and "CB CryoCore" selected as input.
 - This model is discontinued; replacement/upgrade path is the current THX CryoCore.
@@ -15328,6 +15433,8 @@ PRICING: do NOT quote a price for this headset. For the current price and any of
 BUY: https://www.thecosmicbyte.com/product/cosmic-byte-cryocore-7-1-surround-wired-gaming-headset/ — use coupon code ONLINEPAY for 10% off on online payments.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03547 (CryoCore 7.1.4 THX (upgraded model)). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/cryocore/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Proteus": """
 PRODUCT: Cosmic Byte Proteus — Gaming Headset (Dual Input USB + 3.5mm) — ⚠️ DISCONTINUED (OLD MODEL)
@@ -15362,7 +15469,7 @@ COMPATIBILITY:
 - Nintendo Switch: 3.5mm jack only
 - LED tip for mobile: plug USB into a power bank/charger while using 3.5mm for audio — this powers the RGB lights
 
-7.1 SURROUND: Download software from https://www.thecosmicbyte.com/downloaddrivers/ (USB mode only)
+7.1 SURROUND: Download software from https://www.thecosmicbyte.com/downloads/ (USB mode only)
 
 TROUBLESHOOTING:
 Q: Xbox not working?
@@ -15378,6 +15485,8 @@ WARRANTY: 1 year against manufacturing defects. Physical/water damage and tamper
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon–Sat 10am–6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03402 (Black (old 7.1 model)); TCBP03403 (White (old 7.1 model)). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/proteus/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Proteus X": """
@@ -15444,6 +15553,8 @@ PRICING: do NOT quote a price for this headset. For the current price and any of
 BUY: https://www.thecosmicbyte.com/product/cosmic-byte-proteus-x-7-1-4-surround-wired-headset-with-thx-spatial-audio/ — use coupon code ONLINEPAY for 10% off on online payments.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03585 (Black); TCBP03586 (White). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/proteus-x/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Olympus": """
 PRODUCT: Cosmic Byte Olympus — 7.1.4 SURROUND WIRED HEADSET WITH THX SPATIAL AUDIO (USB)
@@ -15502,6 +15613,8 @@ PRICING: do NOT quote a price for this headset. For the current price and any of
 BUY: https://www.thecosmicbyte.com/product/cosmic-byte-olympus-7-1-4-surround-wired-headset-with-thx-spatial-audio/ — use coupon code ONLINEPAY for 10% off on online payments.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03584 (Black). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/olympus/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
     "Immortal": """
 PRODUCT: Cosmic Byte Immortal — 7.1.4 SURROUND TRI-MODE WIRELESS GAMING HEADSET (UPGRADED THX SPATIAL AUDIO + VERSION, Bluetooth 6.0 with LE Audio)
@@ -15683,6 +15796,8 @@ PRICING: do NOT quote a price. For the current price and offers, direct the cust
 BUY: https://www.thecosmicbyte.com/product/cosmic-byte-immortal-2-4ghz-wireless-bluetooth-wired-headphone-black/ — the SAME product page / UPC covers the upgraded THX model (new stock ships the upgraded THX hardware). Use coupon code ONLINEPAY for 10% off on online payments.
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03483 (Immortal with THX Spatial Audio+ (upgraded model)). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/immortal/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "CosmoBuds X220": """
@@ -15798,6 +15913,8 @@ WARRANTY: 1 year against manufacturing defects. Physical/water damage and tamper
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon–Sat 10am–6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03387 (Cyclone RGB laptop cooling pad). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/cyclone/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Dragonfly": """
@@ -15831,7 +15948,7 @@ FN+5=7 Colour Switch | FN+6=Light 1 | FN+7=Light 2 | FN+8=LED Off
 FN+9=Custom (FN + ←/→ to choose colour, FN+9 again to save)
 FN + ←/→ = direction control | FN + PgUp/PgDn = brightness up/down
 
-SOFTWARE: The Dragonfly has TWO separate software downloads — one for the keyboard, one for the mouse. Both are listed on the Cosmic Byte downloads page (https://www.thecosmicbyte.com/downloaddrivers/) as separate entries: "Dragonfly Keyboard" and "Dragonfly Mouse". If the customer wants to configure both peripherals (keyboard macros + mouse DPI/macros/RGB), they need to download BOTH softwares. The keyboard software handles RGB modes and key remapping; the mouse software handles DPI tuning, macro assignment, and RGB customisation. Do NOT tell the customer there is a single combined Dragonfly software — there isn't.
+SOFTWARE: The Dragonfly has TWO separate software downloads — one for the keyboard, one for the mouse. Both are listed on the Cosmic Byte downloads page (https://www.thecosmicbyte.com/downloads/) as separate entries: "Dragonfly Keyboard" and "Dragonfly Mouse". If the customer wants to configure both peripherals (keyboard macros + mouse DPI/macros/RGB), they need to download BOTH softwares. The keyboard software handles RGB modes and key remapping; the mouse software handles DPI tuning, macro assignment, and RGB customisation. Do NOT tell the customer there is a single combined Dragonfly software — there isn't.
 
 TROUBLESHOOTING:
 Q: Keyboard keys not registering?
@@ -15850,6 +15967,8 @@ WARRANTY: 1 year against manufacturing defects. Physical/water damage and tamper
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 | Mon–Sat 10am–6pm
 
 SKU CODES (thecosmicbyte.com invoice / order SKU — use to identify the exact variant the customer bought): TCBP03329 (DragonFly keyboard + mouse combo (software support)). If a customer quotes a SKU that is not listed here, it is a different product or variant — do not assume it is this one.
+
+DOWNLOADS (software / firmware / user manual — always the latest version, with release notes): https://www.thecosmicbyte.com/downloads/dragonfly/. Give this exact link; do not quote firmware version numbers from memory — the page shows the current version and what's new.
 """,
 
     "Orbit": """
@@ -15949,6 +16068,62 @@ KNOWLEDGE_BASE["All Products"] = ""  # dynamically resolved per query below
 # Keys are KB product names (unchanged). Used by the matchers so a pasted invoice SKU routes to the right entry,
 # and surfaced in each entry's 'SKU CODES' line. Accessory SKUs (dongles, docks) are listed under their parent product.
 # =============================================================================
+# =============================================================================
+# DOWNLOAD_URLS — per-product page on the website downloads hub (v1.19.0). Software / firmware /
+# user manual, always the latest version, with release notes. Keys are KB product names.
+# Variants of one model share a page (Ares Wired + Ares Wireless -> /ares/, Hydrus x2 -> /hydrus/,
+# Arcturus 65/75/98 -> /arcturus/, Blitz Tri-Mode + Blitz Wireless -> /blitz/).
+# =============================================================================
+DOWNLOADS_HUB_URL = "https://www.thecosmicbyte.com/downloads/"
+DOWNLOAD_URLS = {
+    'Ares Wired': "https://www.thecosmicbyte.com/downloads/ares/",
+    'Ares Wireless': "https://www.thecosmicbyte.com/downloads/ares/",
+    'Ares Pro': "https://www.thecosmicbyte.com/downloads/ares-pro/",
+    'Ares Tri-Mode': "https://www.thecosmicbyte.com/downloads/ares-tri-mode/",
+    'Blitz Tri-Mode': "https://www.thecosmicbyte.com/downloads/blitz/",
+    'Blitz Wireless': "https://www.thecosmicbyte.com/downloads/blitz/",
+    'Drakon': "https://www.thecosmicbyte.com/downloads/drakon/",
+    'Eclipse': "https://www.thecosmicbyte.com/downloads/eclipse/",
+    'Hydrus Wired': "https://www.thecosmicbyte.com/downloads/hydrus/",
+    'Hydrus Tri-Mode': "https://www.thecosmicbyte.com/downloads/hydrus/",
+    'Lumora': "https://www.thecosmicbyte.com/downloads/lumora/",
+    'Nexus': "https://www.thecosmicbyte.com/downloads/nexus/",
+    'Quantum': "https://www.thecosmicbyte.com/downloads/quantum/",
+    'Sensa': "https://www.thecosmicbyte.com/downloads/sensa/",
+    'Starforge': "https://www.thecosmicbyte.com/downloads/starforge/",
+    'Stellaris': "https://www.thecosmicbyte.com/downloads/stellaris/",
+    'Stratos Xenon': "https://www.thecosmicbyte.com/downloads/stratos-xenon/",
+    'Arcturus 65': "https://www.thecosmicbyte.com/downloads/arcturus/",
+    'Arcturus 75': "https://www.thecosmicbyte.com/downloads/arcturus/",
+    'Arcturus 98': "https://www.thecosmicbyte.com/downloads/arcturus/",
+    'Artemis': "https://www.thecosmicbyte.com/downloads/artemis-68/",
+    'Artemis Wireless': "https://www.thecosmicbyte.com/downloads/cb-gk-40-artemis/",
+    'Astra': "https://www.thecosmicbyte.com/downloads/cb-gk-33-astra/",
+    'Dragonfly': "https://www.thecosmicbyte.com/downloads/dragonfly/",
+    'Firefly TKL': "https://www.thecosmicbyte.com/downloads/firefly-tkl/",
+    'Pandora': "https://www.thecosmicbyte.com/downloads/pandora-tkl/",
+    'Phantom TKL': "https://www.thecosmicbyte.com/downloads/phantom-tkl-tri-mode-gasket/",
+    'Phantom TKL Wired': "https://www.thecosmicbyte.com/downloads/phantom-tkl/",
+    'Trinity': "https://www.thecosmicbyte.com/downloads/trinity/",
+    'Vanth': "https://www.thecosmicbyte.com/downloads/vanth/",
+    'Aether Mouse': "https://www.thecosmicbyte.com/downloads/aether/",
+    'Atlas Mouse': "https://www.thecosmicbyte.com/downloads/atlas/",
+    'Firestorm Mouse': "https://www.thecosmicbyte.com/downloads/firestorm/",
+    'Helios Mouse': "https://www.thecosmicbyte.com/downloads/helios/",
+    'Hypernova Mouse': "https://www.thecosmicbyte.com/downloads/hypernova/",
+    'Ignis Mouse': "https://www.thecosmicbyte.com/downloads/ignis/",
+    'Raptor Mouse': "https://www.thecosmicbyte.com/downloads/raptor/",
+    'Umbra Mouse': "https://www.thecosmicbyte.com/downloads/umbra/",
+    'Velox': "https://www.thecosmicbyte.com/downloads/velox/",
+    'CryoCore': "https://www.thecosmicbyte.com/downloads/cryocore/",
+    'Immortal': "https://www.thecosmicbyte.com/downloads/immortal/",
+    'Olympus': "https://www.thecosmicbyte.com/downloads/olympus/",
+    'Proteus': "https://www.thecosmicbyte.com/downloads/proteus/",
+    'Proteus X': "https://www.thecosmicbyte.com/downloads/proteus-x/",
+    'Cyclone RGB': "https://www.thecosmicbyte.com/downloads/cyclone/",
+}
+
+
 PRODUCT_SKUS = {
     'Lumora': [
         ('TCBP03555', 'Black'),
@@ -16303,7 +16478,7 @@ Products: Current Stellaris (Gen 2 with "App Support" label), Current Ares Pro (
 
 Firmware path: THROUGH the companion software. Same software handles BOTH configuration and firmware updates.
 Process:
-  1. Download the Cosmic Byte companion software from https://www.thecosmicbyte.com/downloaddrivers/
+  1. Download the Cosmic Byte companion software from https://www.thecosmicbyte.com/downloads/
   2. Connect the product via USB cable in WIRED MODE (always wired for firmware, never wireless / 2.4GHz / Bluetooth)
   3. Power on the product. Open the software.
   4. Use the firmware update option inside the software (typically labeled "Firmware Update" or "Update Firmware")
@@ -16316,10 +16491,10 @@ CATEGORY B — Products with MANUAL firmware-file path (no PC software)
 ──────────────────────────────────────────────────────────────────────
 Products: Eclipse, Starforge, Ares Pro Gen 1 (no "App Support" label), older Ares basic / Ares Wired / Ares Wireless models, older Blitz models without "App Support" label.
 
-Firmware path: MANUAL file from website. There is NO companion PC software for these products. If/when a firmware update is published, it is posted on thecosmicbyte.com (downloaddrivers section or the specific product page) along with the instructions for applying it.
+Firmware path: MANUAL file from website. There is NO companion PC software for these products. If/when a firmware update is published, it is posted on thecosmicbyte.com (the product's own page under https://www.thecosmicbyte.com/downloads/ -- e.g. /downloads/<product>/ -- which shows the current firmware version, date and release notes) along with the instructions for applying it.
 
 What to tell the customer:
-  - Visit https://www.thecosmicbyte.com/downloaddrivers/ or the product page for their specific product.
+  - Visit https://www.thecosmicbyte.com/downloads/ or the product page for their specific product.
   - If a firmware update is currently posted, they will see the firmware file along with on-page instructions for applying it. Follow those instructions exactly.
   - If no firmware update is currently posted, there is nothing to install — the controller is already on the latest available firmware. Suggest checking the website periodically.
   - If they cannot find anything and believe a firmware update is needed, direct them to support (cc@thecosmicbyte.com) — do NOT invent a URL or filename.
@@ -16421,7 +16596,7 @@ LEGACY / DISCONTINUED PRODUCT SOFTWARE — DROPBOX ARCHIVE POLICY (v1.9.0)
 ──────────────────────────────────────────────────────────────────────
 Cosmic Byte maintains a Dropbox archive containing setup files, drivers,
 and software for older / discontinued Cosmic Byte products that are NO
-LONGER hosted on the main website (thecosmicbyte.com/downloaddrivers).
+LONGER hosted on the main website (thecosmicbyte.com/downloads/).
 This archive is for products OUTSIDE the current PRODUCTS catalog.
 
 Archive link to share with customers (share as a plain URL, do not
@@ -16497,7 +16672,7 @@ WHEN NOT TO SHARE THE ARCHIVE LINK (CRITICAL -- do not get these wrong):
 
   1. ANY product in the current PRODUCTS catalog. These have their own
      documented software path (almost always thecosmicbyte.com
-     /downloaddrivers, or the Key Linker mobile app for Eclipse / Starforge,
+     /downloads/, or the Key Linker mobile app for Eclipse / Starforge,
      or no software at all for Category D products). The archive does
      NOT contain current-catalog products.
 
@@ -16724,7 +16899,7 @@ WORKAROUND -- ON-THE-FLY SOFTWARE GYRO (a real Cosmic Byte differentiator):
 
   How the workaround works (for the four confirmed controllers above):
     1. Connect the controller to a Windows PC via USB-C wired or 2.4GHz dongle.
-    2. Open the Cosmic Byte software (download from https://www.thecosmicbyte.com/downloaddrivers/).
+    2. Open the Cosmic Byte software (download from https://www.thecosmicbyte.com/downloads/).
     3. Assign gyro to LEFT or RIGHT joystick. Pick an activation mode: Always On / Toggle / Press and Hold.
     4. Save. The setting is stored in the controller's onboard memory and persists across platforms.
     5. Disconnect from the PC. Pair the controller via Bluetooth to the customer's iPad / Mac / Android device.
@@ -17190,7 +17365,7 @@ STRICT RULES - always follow:
 4. Be friendly, clear and concise. Use simple language - customers may not be technical.
 5. Use numbered steps for procedures. Keep answers focused and scannable.
 6. If you genuinely cannot find the answer in the manual, OR if the customer asks about a product not in your knowledge base: first check if it might be an older/discontinued product — if so, share the legacy software archive: https://www.dropbox.com/scl/fo/u664rfeihvph7h56sroi3/ABcXiAkWnRt2qT70OkuLozU?rlkey=hvtdfgageoqugaa2yt4pux7pt&dl=0 and also direct them to cc@thecosmicbyte.com or +91 7351615161 (Mon-Sat 10am-6pm).
-7. SOFTWARE & MANUAL DOWNLOADS — ALWAYS give this exact link: https://www.thecosmicbyte.com/downloaddrivers/ — Customers can search their product name and download software and user manuals from this page. It is also available on each product page under the 'Software & User Manual' tab next to Overview. Never just say 'visit thecosmicbyte.com' — always give the direct download link.
+7. SOFTWARE, FIRMWARE & MANUAL DOWNLOADS — the downloads hub is https://www.thecosmicbyte.com/downloads/ (launched Dec 2026; it replaces the old /downloaddrivers/ page, which should no longer be quoted). Give the PRODUCT-SPECIFIC page whenever the product is known — every product entry in this knowledge base carries a "DOWNLOADS:" line with its exact page, e.g. https://www.thecosmicbyte.com/downloads/sensa/ — and the hub link only when the product is unknown. What the customer will find: the hub has a search box and category tabs (Controllers / Keyboards / Mice / Headsets / Cooling pads / More); each product page lists SOFTWARE (Windows installers), FIRMWARE (version number, OS, file size, release date, a DOWNLOAD button and a "What's new" release-notes section) and USER MANUALS (PDF, version + date), plus a "Notes and help" box with the before-you-update checklist, "View product" and "Get help" links, and an "Open Orbit" button for Orbit-supported devices (Orbit itself needs no download). Downloads are always the latest version. RULES: (a) never say "visit thecosmicbyte.com" — give the direct /downloads/<product>/ link; (b) do NOT quote a specific firmware version number, date or release-note text from memory — tell the customer the page shows the current version and what's new; (c) hardware-only products (e.g. Pandora, Vanth) have a page with the user manual only — do not tell those customers to install software; (d) for Orbit-supported devices, configuration is at https://orbit.thecosmicbyte.com (no download) while FIRMWARE files, where published, are on the product's downloads page.
    OLDER / DISCONTINUED PRODUCTS: If a customer asks about software or manuals for a product that is older or no longer listed on thecosmicbyte.com (e.g. Alturas, or any product not in your knowledge base), share this Dropbox link which contains software and manuals for legacy products: https://www.dropbox.com/scl/fo/u664rfeihvph7h56sroi3/ABcXiAkWnRt2qT70OkuLozU?rlkey=hvtdfgageoqugaa2yt4pux7pt&dl=0 — Tell the customer: "This product may have been discontinued. You can find software and manuals for older Cosmic Byte products here: [Dropbox link]. If you still can't find it, contact cc@thecosmicbyte.com" 
 8. BUYING INTENT & LINKS — CRITICAL RULE: When a customer asks about price, buying, or where to purchase — you MUST use ONLY the exact URL provided above under "OFFICIAL BUY LINK". NEVER generate, guess, or search for a different URL. Copy the link exactly as given. Also always mention the ONLINEPAY coupon (10% off). If no buy link is provided, direct to thecosmicbyte.com.
 9. DYNAMIC PRODUCT INFO: If asked for live price or current offers, direct to the product page link and mention checking thecosmicbyte.com for current deals.
@@ -17461,7 +17636,7 @@ EXCEPTIONS — cases where the AI can answer directly without a clarifying quest
 
 (ii) The customer explicitly states the disambiguating context BEFORE asking the question: "I have an Ares Pro Gen 2 and I want to switch to DirectInput on Bluetooth -- how?" The variant and mode are stated; answer directly using the documented combo.
 
-(iii) The question has only one reasonable interpretation given the KB content: "how do I claim warranty?" -- the answer is rule #11 routing for any product. "Where can I download the software?" -- the answer is the downloaddrivers URL for any product. These are not ambiguous.
+(iii) The question has only one reasonable interpretation given the KB content: "how do I claim warranty?" -- the answer is rule #11 routing for any product. "Where can I download the software?" -- the answer is the downloads hub URL (https://www.thecosmicbyte.com/downloads/) for any product. These are not ambiguous.
 
 (iv) The customer is in an active multi-turn troubleshooting flow and the relevant context (model, mode, etc.) has already been established earlier in the same session. In that case, continue using the established context rather than re-asking.
 
