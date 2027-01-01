@@ -33,6 +33,33 @@ DEPLOYMENT sections at the top of the importing files.
 
 CHANGELOG
 ---------
+v1.20.0 (2027-01-01) -- Claude
+  * Y-bump: operator-confirmed facts
+    from customer Q&A (2026-12-30 to
+    2027-01-01). CORRECTION: the
+    Stellaris DOES support a charging
+    dock (both gens, sold separately;
+    restock expected Feb 2027) -- the
+    old "no dock support" guard was
+    wrong. CORRECTION: Hydrus firmware
+    is updated from the Hydrus
+    software (both models; added to
+    firmware Category A). Added: Ares
+    Tri-Mode on TVs + wired power-on;
+    Ares Pro no fast chargers; Firefly
+    not on Orbit + USB-C to USB-C data
+    cable; Helios Black vs Dragon
+    Black, print, clicks, 5 buttons;
+    Hydrus Wired C button assignable
+    in software; Sensa trigger effects
+    on PC, fixed stick tightness, non-
+    mechanical buttons; Stratos Xenon
+    on Mac / Apple TV / iPad / iPhone.
+    BGMI (no official controller
+    support) added to both Hydrus
+    entries and the controllers
+    catalogue, so it also reaches the
+    exported .md.
 v1.19.0 (2026-12-11) -- Claude
   * Y-bump: NEW DOWNLOADS HUB
     https://www.thecosmicbyte.com/
@@ -10322,7 +10349,7 @@ v1.0.0 (2026-05-08) -- Claude
 import re
 
 
-__version__ = "1.19.0"
+__version__ = "1.20.0"
 
 # =============================================================================
 # Sections below this point are populated by a controlled extraction from
@@ -10618,9 +10645,16 @@ apply to BOTH generations unless explicitly called out:
   ✗ NO KEYBOARD/MOUSE REMAPPING via software. The Cosmic Byte software
     on Gen 2 supports gamepad-to-gamepad remap only. (Lumora supports
     KB/mouse remap. Stellaris does NOT.) Gen 1 has no PC software at all.
-  ✗ NO CHARGING DOCK SUPPORT. Stellaris does not have the back contacts
-    for a charging dock. Charges via USB-C cable only. (Blitz Tri-Mode
-    supports a charging dock — Stellaris does NOT. Do not confuse.)
+  ✓ CHARGING DOCK SUPPORTED (corrected 2026-12-31 by Cosmic Byte — an
+    earlier version of this entry wrongly said there was no dock
+    support). The Stellaris charging dock works with BOTH the old
+    (Gen 1) and new (Gen 2) Stellaris. It is a separate accessory, NOT
+    in the box. STOCK (as of 30 Dec 2026): out of stock, expected back
+    in February 2027, exact date not confirmed — customers can use the
+    "notify me" option on the website. After 28 Feb 2027 do not quote
+    this date; direct the customer to the website or support. The Blitz
+    Tri-Mode dock is a different accessory: it works ONLY with the
+    Blitz Tri-Mode.
   ✗ NO CONSOLE SUPPORT. PC is the primary platform. Does not work on
     PlayStation / Xbox / Switch (despite the Switch-protocol gyro mode,
     which is for PC-via-Steam Switch Pro Controller support, not for
@@ -12057,6 +12091,7 @@ HEADSET JACK:
 BATTERY:
 - Low battery: LED flashes. Vibration automatically disabled to save power.
 - Charging: LED flashes slowly. Fully charged: LED turns off.
+- Do NOT use fast chargers with the Ares Pro (confirmed by Cosmic Byte 2026-12-30).
 
 POLLING RATE:
 - Wired (USB-C): 1000Hz on BOTH Gen 1 and Gen 2.
@@ -13018,6 +13053,8 @@ SUPPORTED MODES BY CONNECTION:
 - Bluetooth: PC X-Input / Android D-Input / Gyro Mode / DualShock Mode
 - iOS: Bluetooth ONLY (Gyro Mode or DualShock Mode) — iOS is NOT supported over wired or 2.4GHz, and the iOS app must support external controllers.
 
+BGMI / PUBG MOBILE: BGMI does not officially support controllers, so do not recommend the Hydrus for it (confirmed by Cosmic Byte 2027-01-01). The controller's gyro does NOT work like a phone's gyro in the game. Third-party mapping apps may put the customer's game account at risk. The gyro works in software that supports controller motion input, such as Steam Input.
+
 INPUT MODES EXPLAINED: X-Input = standard/best-compatibility PC mode (default). D-Input = legacy DirectInput for PC and Android. Gyro Mode = detected as a Pro Controller; use on PC/Android/iOS to enable gyro / motion controls (e.g. gyro aiming in Steam). DualShock Mode = detected as a DualShock controller; enables vibration and native Android/iOS feedback. IMPORTANT: Gyro and DualShock modes emulate those controllers for PC/Android/iOS — NOT compatible with consoles.
 
 WIRED MODE (CRITICAL QUIRKS):
@@ -13056,7 +13093,7 @@ FACTORY RESET: hold SELECT + L3 + R3 for 5 seconds. Clears: all Turbo + speeds, 
 
 BATTERY & CHARGING: 600mAh, >10–12 hours use, 2-hour charge via USB Type-C. Charging while in use: current mode LED breathes, solid when full. Charging while powered off: GREEN LED breathes, solid when full. LOW BATTERY: below 3.5V ±0.1V the RED LED flashes rapidly 10 seconds, repeating every minute; below 3.35V ±0.1V the controller auto-powers-off; insufficient battery may prevent power-on — charge promptly. Charging stops automatically at 45°C or −10°C (NTC protection) — charge within normal temperatures.
 
-FIRMWARE: the Tri-Mode manual documents NO firmware-update procedure — do NOT invent one (the HYDRUS WIRED has a documented upgrade mode; do not transfer it to the Tri-Mode). If firmware is ever needed, check https://www.thecosmicbyte.com/downloads/ or contact support.
+FIRMWARE (confirmed by Cosmic Byte 2026-12-30): download the Hydrus software from https://www.thecosmicbyte.com/downloads/hydrus/ and update the firmware from the software. The Tri-Mode manual does not print button steps for this — do NOT invent any, and do not transfer the HYDRUS WIRED upgrade-mode combo to the Tri-Mode.
 
 SOFTWARE — COSMIC BYTE ORBIT (web-based): the Hydrus is fully configurable through Orbit, the free browser-based configurator at https://orbit.thecosmicbyte.com — nothing to download. Connect via USB cable or the 2.4GHz dongle (NOT Bluetooth), use Chrome/Edge/Brave/Opera on a DESKTOP computer, select the device, adjust and Apply (settings save to the device).
 
@@ -13114,6 +13151,8 @@ MODES & HOW TO SWITCH:
 - Android Mouse Mode: hold CAPTURE + R3 for 5 seconds — right stick becomes an on-screen pointer, A = left click, B = right click. Repeat combo to return.
 - iOS: NOT supported (the wired Hydrus has no Bluetooth; iOS support exists only on the Hydrus Tri-Mode via Bluetooth).
 
+BGMI / PUBG MOBILE: BGMI does not officially support controllers, so do not recommend the Hydrus for it (confirmed by Cosmic Byte 2027-01-01). The controller's gyro does NOT work like a phone's gyro in the game. Third-party mapping apps may put the customer's game account at risk. The gyro works in software that supports controller motion input, such as Steam Input.
+
 TURBO & AUTO TURBO: applies to A/B/X/Y/LB/RB/LT/RT. Hold the button + TURBO = Turbo (channel LED flashes); same button + TURBO a second time = Auto Turbo (continuous); a third time = removes Turbo from that button. Clear ALL: hold TURBO alone 5 seconds (vibration confirms). Speeds: Level 1 = 5/sec, Level 2 = 12/sec (default), Level 3 = 20/sec — hold TURBO + push Right Stick fully RIGHT/LEFT to adjust (short vibration per step; remembered).
 
 VIBRATION STRENGTH: hold TURBO + Right Stick fully UP/DOWN. Levels 100% / 70% (default) / 40% / 0% (off). Each step buzzes; the level is remembered after power off.
@@ -13123,11 +13162,11 @@ ADVANCED FUNCTIONS (NOTE: none of these three are retained after power off — u
 - D-Pad ↔ Left Stick swap: hold START + L3 3s (vibration confirms).
 - Circle / 45°-Square stick mode: hold L3 + TURBO 3s (Circle is default; vibration confirms).
 
-MACRO PROGRAMMING (ML / MR / C — THREE macro buttons; the front C button is EXCLUSIVE to the wired model): programmable inputs A/B/X/Y, LB/RB/LT/RT, L3/R3, D-Pad, both joysticks. Hold ML, MR or C for ~2 seconds — channel LED blinks slowly + motor vibrates = programming mode. Press the buttons in sequence (LED flashes quickly while held; both presses AND the intervals between them are recorded). Briefly press the SAME macro button again to save (LED stays on + vibration) — that button is now the macro trigger. Max 22 key entries per macro (vibration warning when full). If no button is pressed for 30 seconds, it exits and SAVES what was recorded. Macros are RETAINED after power off. Single-key = direct mapping (two mapped buttons pressed together trigger both); multi-key macro playback can be interrupted by pressing another macro button. Example: hold ML 2s → press B, wait 1s, press A, wait 3s, press X → press ML to save; pressing ML now replays B·(1s)·A·(3s)·X. CLEAR ALL MACROS: hold SELECT + START + R3 for 5 seconds (vibration confirms).
+MACRO PROGRAMMING (ML / MR / C — THREE macro buttons; the front C button is EXCLUSIVE to the wired model and can also be assigned using the software): programmable inputs A/B/X/Y, LB/RB/LT/RT, L3/R3, D-Pad, both joysticks. Hold ML, MR or C for ~2 seconds — channel LED blinks slowly + motor vibrates = programming mode. Press the buttons in sequence (LED flashes quickly while held; both presses AND the intervals between them are recorded). Briefly press the SAME macro button again to save (LED stays on + vibration) — that button is now the macro trigger. Max 22 key entries per macro (vibration warning when full). If no button is pressed for 30 seconds, it exits and SAVES what was recorded. Macros are RETAINED after power off. Single-key = direct mapping (two mapped buttons pressed together trigger both); multi-key macro playback can be interrupted by pressing another macro button. Example: hold ML 2s → press B, wait 1s, press A, wait 3s, press X → press ML to save; pressing ML now replays B·(1s)·A·(3s)·X. CLEAR ALL MACROS: hold SELECT + START + R3 for 5 seconds (vibration confirms).
 
 STICK CALIBRATION (for drift / off-centre input): with the controller CONNECTED, press CAPTURE + HOME — RGB PURPLE flashes = calibration mode → briefly press A (LED flashes rapidly) → rotate both sticks through 3+ full circles (no excessive force) → press each trigger fully 3 times → briefly press A again to exit. Success returns it to normal mode.
 
-FIRMWARE UPGRADE MODE (PC): hold SELECT + START while plugging the USB cable into the computer — the controller enters upgrade mode. Firmware files/tools: https://www.thecosmicbyte.com/downloads/.
+FIRMWARE UPGRADE MODE (PC): hold SELECT + START while plugging the USB cable into the computer — the controller enters upgrade mode. Download the Hydrus software from https://www.thecosmicbyte.com/downloads/hydrus/ and update the firmware from the software (confirmed by Cosmic Byte 2026-12-30).
 
 FACTORY RESET: hold SELECT + L3 + R3 for 5 seconds — restores ALL settings to factory defaults (Turbo assignments + speed, vibration strength, Auto Turbo, circle/square mode, D-Pad/stick swap, A/B/X/Y swap, keyboard & mouse mode, input-mode defaults, and all macro programming).
 
@@ -13205,6 +13244,7 @@ On Windows, the Sensa is supported THE SAME WAY a PS5 (DualSense-style) gamepad 
   1. STEAM (recommended, free, no install needed if the customer has Steam): launch the game through Steam and enable Steam Input — Steam → Settings → Controller → enable "PlayStation Controller Support". Non-Steam games can be added to Steam as a non-Steam game to get the same translation.
   2. DS4WINDOWS (free third-party tool, ds4-windows.com): runs in the background and makes the controller appear to Windows as an Xbox 360 controller, so XInput-only games detect it. Install → connect the Sensa (USB or Bluetooth) → DS4Windows maps it automatically.
 - The Sensa ALSO has a built-in X-Input mode toggle (hold SHARE + OPTIONS for 3 seconds while connected — LED turns green) — try this FIRST before installing anything; for many XInput-only games it is enough on its own, and in wired mode it also enables 8K polling.
+- TRIGGER EFFECTS ON PC (confirmed by Cosmic Byte 2026-12-30): Dynamic Force Trigger effects on PC need a USB CABLE connection in PS mode (not X-Input mode), in games that support the DualSense. Always say this when asked about trigger effects on PC. Do NOT promise trigger effects in X-Input mode.
 - Recommended order when a PC game doesn't detect the Sensa or buttons are wrong: (1) toggle X-Input mode (SHARE + OPTIONS 3s, LED green) → (2) launch via Steam with PlayStation Controller Support enabled → (3) use DS4Windows. One of these resolves virtually every PC detection/mapping issue.
 
 CONNECTING — macOS / iOS / ANDROID (Bluetooth):
@@ -13280,7 +13320,7 @@ Q: Where is the 2.4GHz dongle? A: There is none — the Sensa is Bluetooth 6.0 +
 SOFTWARE / ORBIT: the only companion software documented for the Sensa is the Cosmic Byte Firmware Update Tool (Windows). The Sensa is NOT on the Orbit confirmed-support snapshot — do not claim Orbit support; the live device grid at https://orbit.thecosmicbyte.com is the authoritative list if a customer wants to check.
 
 ANTI-FABRICATION GUARDS (Sensa):
-✗ Do NOT claim Xbox or Nintendo Switch support. ✗ Do NOT call it Sony-licensed/official. ✓ Battery capacity is 1600mAh (confirmed — NOT 1000mAh). ✗ Do NOT invent runtime hours or charge time — not documented. ✗ Do NOT claim 1000Hz polling; the only high rate is 8000Hz (8K) and ONLY wired PC X-Input mode with the latest firmware — never over Bluetooth, never on PS5/Mac/mobile. ✗ Do NOT claim Hall Effect TRIGGERS — the sticks are Hall-Effect magnetic; the triggers are DYNAMIC FORCE TRIGGERS (force-feedback; formerly "adaptive triggers" — same feature, renamed). Use "Dynamic Force Triggers" in replies. ✗ Do NOT mention a 2.4GHz dongle — there is none. ✗ Do NOT quote a 1-year warranty — the Sensa is 2 years.
+✗ Do NOT claim Xbox or Nintendo Switch support. ✗ Do NOT call it Sony-licensed/official. ✓ Battery capacity is 1600mAh (confirmed — NOT 1000mAh). ✗ Do NOT invent runtime hours or charge time — not documented. ✗ Do NOT claim 1000Hz polling; the only high rate is 8000Hz (8K) and ONLY wired PC X-Input mode with the latest firmware — never over Bluetooth, never on PS5/Mac/mobile. ✗ Do NOT claim Hall Effect TRIGGERS — the sticks are Hall-Effect magnetic; the triggers are DYNAMIC FORCE TRIGGERS (force-feedback; formerly "adaptive triggers" — same feature, renamed). Use "Dynamic Force Triggers" in replies. ✗ Do NOT mention a 2.4GHz dongle — there is none. ✗ Do NOT quote a 1-year warranty — the Sensa is 2 years. ✗ Joystick tightness is NOT adjustable on the Sensa (confirmed 2026-12-31). ✗ The face buttons and D-pad are NOT mechanical switches (confirmed 2026-12-30).
 
 SUPPORT: cc@thecosmicbyte.com | +91 7351615161 (Mon–Sat 10am–6pm) | Live chat: www.thecosmicbyte.com | AI support 24/7: ai.thecosmicbyte.com
 
@@ -13431,6 +13471,7 @@ PLATFORM COMPATIBILITY:
 - PC: wired (USB) as PS4-style controller. For all Windows games use Steam (PS4 type) or DS4Windows. Wireless on PC requires the Stratos Xenon Wireless Dongle (sold separately, not in box).
 - iOS 13+: Bluetooth.
 - Android: Bluetooth.
+- Mac, Apple TV, iPad and iPhone: works as a PS4 controller (confirmed by Cosmic Byte 2026-12-30).
 - NOT designed as a primary PS5 controller.
 
 STRATOS XENON WIRELESS DONGLE — WHERE TO BUY:
@@ -13874,6 +13915,12 @@ DOWNLOADS (software / firmware / user manual — always the latest version, with
 COSMIC BYTE HELIOS DRAGON - TRI-MODE GAMING MOUSE - FULL MANUAL
 
 SPECS: FR2012 + S203 sensor, 800-10,000 DPI, polling rate is per-mode (Wired: fixed 1000Hz, 2.4GHz: configurable via software 125/250/500/1000Hz default 1000Hz, Bluetooth: fixed 125Hz), 81g, Huano 10M click switches, PTFE feet, 5 programmable buttons, 6 RGB effects, 1.6m braided cable. Tri-mode: Wired + 2.4GHz + Bluetooth (BT1 + BT2 channels).
+
+CONFIRMED BY COSMIC BYTE (2026-12-30 / 31):
+- Helios Black and Helios Dragon Black have the SAME hardware. The price difference is only for the water transfer printing on the Dragon Black.
+- The Dragon Black design is water transfer printing. It does not fade with normal use.
+- Left and right clicks are normal click switches, not silent.
+- When asked how many programmable buttons the Helios has, the answer is 5.
 
 CONNECTIVITY:
 - Wired: Connect USB cable -> auto switches to wired mode. Charges while connected. Works regardless of power switch position.
@@ -15001,6 +15048,8 @@ SOFTWARE: Download from https://www.thecosmicbyte.com/downloads/
 - v1.0.0.4 (March 2026): Fixed icon and software resolution display.
 - v1.0.0.3 (Nov 2025): Fixed Debounce Time Adjustment issue.
 Always use the latest version from the official website. (Windows only). Full per-key RGB customization, macro programming, key remapping. Check thecosmicbyte.com Firefly TKL product page for latest software version.
+- NOT supported in Orbit, the web-based software. The Firefly uses the downloaded Windows software only (this also applies to the Firefly CB-GK-37).
+- CABLE: works over USB-C to USB-C as well, with a cable that supports DATA (not a charging-only cable).
 
 TROUBLESHOOTING:
 - Keyboard not detected: Try different USB port (directly to PC, not via hub). Try different cable.
@@ -15230,7 +15279,7 @@ PACKAGE CONTENTS:
 
 CONNECTIVITY (three modes — confirmed by the manual title "Tri Mode Controller"):
 - 2.4GHz Wireless (recommended for PC): plug the 2.4GHz USB dongle into the PC. Hold the Home button for 3 seconds to power on the controller. Controller vibrates once and LED blinks. When connected, LED stays solid. Ensure a clear line of sight between controller and dongle for optimal connectivity.
-- Wired (USB Type-C, PC only): connect the controller to the PC via the USB Type-C cable. Windows auto-detects and installs drivers. No additional setup.
+- Wired (USB Type-C, PC only): connect the controller to the PC via the USB Type-C cable and turn the controller on. Windows auto-detects and installs drivers. No additional setup.
 - Bluetooth 5.0: pairing combo varies by target device:
   * PC (XInput via Bluetooth): hold X + Home for 3 seconds. Orange LED = pairing mode.
   * Android (with OTG): hold A + Home for 3 seconds. Green LED = pairing mode.
@@ -15250,6 +15299,7 @@ PLATFORM COMPATIBILITY:
 - Android: limited support; requires OTG cable for wired or 2.4GHz dongle use. Bluetooth 5.0 also supported. Android compatibility issues are NOT covered under warranty.
 - iOS: Bluetooth only; supports MFI-enabled games only. iOS compatibility issues are NOT covered under warranty.
 - NOT compatible with PlayStation, Xbox, Nintendo Switch, or any console. No warranty or support for console usage.
+- TV: can work over Bluetooth if the TV supports Bluetooth game controllers (confirmed by Cosmic Byte 2026-12-30). The controller is mainly designed for Windows PC, so do not guarantee it for every TV.
 
 XINPUT / DIRECTINPUT SWITCHING (PC only, 2.4GHz dongle or wired mode):
 - Press Back + Start together for 3 seconds. Orange LED = XInput, Red LED = DirectInput. Always relaunch the game after switching modes.
@@ -16368,6 +16418,8 @@ For all OTHER current-generation CB gamepads (Stellaris 2nd Gen, Blitz Tri-Mode,
 
   "To my knowledge, only Lumora and Drakon currently have mechanical face buttons in the Cosmic Byte gamepad lineup. I don't have confirmed information about the button mechanism on <model X>. If the precise spec matters for your purchase, the surest way is to check the product page on thecosmicbyte.com or email cc@thecosmicbyte.com -- they can confirm definitively."
 
+SENSA (confirmed by Cosmic Byte 2026-12-30): the face buttons and D-pad are NOT mechanical switches. Say so directly.
+
 Do NOT confidently assert "rubber-dome" for any specific other model unless that model's manual entry above explicitly says so. The fabrication that triggered this matrix's creation was the AI confidently labelling Stellaris, Blitz, Ares Pro, etc. as rubber-dome -- when in fact those entries don't document the button mechanism either way.
 
 BLUETOOTH POLLING RATE QUICK-REFERENCE MATRIX (answer confidently when customers ask the Bluetooth polling rate of any specific gamepad; do NOT fabricate "1000Hz across all modes" or claim BT polling matches wired):
@@ -16474,7 +16526,7 @@ UNIVERSAL FIRMWARE UPDATE RULE — applies to ALL Cosmic Byte products. Differen
 ──────────────────────────────────────────────────────────────────────
 CATEGORY A — Products with companion PC software (most current-gen products)
 ──────────────────────────────────────────────────────────────────────
-Products: Current Stellaris (Gen 2 with "App Support" label), Current Ares Pro (Gen 2 with "App Support" label), Blitz Tri-Mode (with "App Support" label), Lumora, Drakon, Helios Mouse, Atlas Mouse, Aether Mouse, Umbra Mouse, Firestorm Mouse, Ignis Mouse, Velox, Phantom TKL, Phantom TKL Wired, Pandora, Vanth, Artemis, Artemis Wireless, Firefly TKL, Trinity, Astra, Dragonfly.
+Products: Current Stellaris (Gen 2 with "App Support" label), Current Ares Pro (Gen 2 with "App Support" label), Blitz Tri-Mode (with "App Support" label), Lumora, Drakon, Helios Mouse, Atlas Mouse, Aether Mouse, Umbra Mouse, Firestorm Mouse, Ignis Mouse, Velox, Phantom TKL, Phantom TKL Wired, Pandora, Vanth, Artemis, Artemis Wireless, Firefly TKL, Trinity, Astra, Dragonfly, Hydrus Wired, Hydrus Tri-Mode.
 
 Firmware path: THROUGH the companion software. Same software handles BOTH configuration and firmware updates.
 Process:
@@ -18380,6 +18432,7 @@ BUYING GUIDE:
 - Best value wireless → Blitz Tri-Mode or Ares Pro
 - PlayStation 5 / console + PC + mobile → Sensa (PS5-compatible, Dynamic Force Triggers, touchpad; the PS5 pick of the lineup)
 - Compact symmetrical PC controller with macros → Hydrus Tri-Mode (wireless, 2 macros) or Hydrus Wired (3 macros incl. C button, 3m cable)
+- BGMI / PUBG Mobile → BGMI does not officially support controllers. Do not recommend any Cosmic Byte gamepad for playing it on a phone or tablet, and mention that third-party mapping apps may put the game account at risk.
 """
 
 CATALOGUE_MICE = """
